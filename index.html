@@ -76,14 +76,45 @@
         <h2>提交 · Submit</h2>
         <span class="count">rules</span>
       </div>
-      <div style="padding:26px 0 0;max-width:66ch">
+      <div style="padding:26px 0 0;max-width:72ch">
         <ol class="steps">
-          <li>点击「提交链接」，进入本仓库的 Issue 表单（需 GitHub 账号）。</li>
-          <li>填写链接地址、标题、简介与标签后提交。</li>
-          <li>维护者审核内容与可访问性，通过后并入本页列表。</li>
+          <li>点击「提交链接」，打开本仓库的 Issue 表单（需登录 GitHub）。</li>
+          <li>在最上方的标题栏补一个页面名称，再填写链接地址、简介、标签。</li>
+          <li>提交后由维护者审核内容与可访问性，通过后并入本页列表。</li>
         </ol>
-        <p class="muted" style="font-family:var(--sans);font-size:13px;line-height:1.8;margin-top:18px">
+
+        <h3 class="mono-xs" style="margin:32px 0 0">表单每一项填什么</h3>
+        <table class="ftab">
+          <thead>
+            <tr><th>字段</th><th>填什么</th><th>例子</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>标题栏</td>
+              <td>页面或工具的名称。已在前面预填 <code>[链接]</code>，只需在后面补名称，它会成为列表标题。</td>
+              <td><code>[链接] 一个好用的取色器</code></td>
+            </tr>
+            <tr>
+              <td>链接地址</td>
+              <td>完整网址，<code>http://</code> 或 <code>https://</code> 开头。必填。</td>
+              <td><code>https://example.com/color</code></td>
+            </tr>
+            <tr>
+              <td>简介</td>
+              <td>一两句话说明用途，显示在标题下方。可留空。</td>
+              <td><code>从屏幕任意位置取色</code></td>
+            </tr>
+            <tr>
+              <td>标签</td>
+              <td>逗号分隔，最多三个。可留空。</td>
+              <td><code>tool, design</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="muted" style="font-family:var(--sans);font-size:13px;line-height:1.8;margin-top:20px">
           仅接受可公开访问的 http/https 链接。广告、导流页及需登录查看的内容不予收录。
+          提交前请用无痕窗口打开一次链接确认可用。
         </p>
       </div>
     </div>
@@ -105,6 +136,13 @@
 .steps{margin:0;padding-left:20px;font-family:var(--sans);font-size:14px;line-height:1.9;color:var(--dim)}
 .steps li{padding-left:4px;margin-bottom:6px}
 .steps li::marker{color:var(--acid);font-family:var(--mono);font-size:12px}
+.ftab{width:100%;border-collapse:collapse;margin-top:14px;font-family:var(--sans);font-size:13px}
+.ftab th,.ftab td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ftab th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);font-weight:500;border-bottom-color:var(--line-2)}
+.ftab td{color:var(--dim);line-height:1.7}
+.ftab td:first-child{font-family:var(--mono);font-size:12px;color:var(--fg);white-space:nowrap;padding-right:20px}
+.ftab code{font-family:var(--mono);font-size:11.5px;color:var(--acid);background:var(--bg-2);padding:1px 5px;word-break:break-all}
+@media(max-width:620px){.ftab td:first-child{white-space:normal}}
 </style>
 
 <script>

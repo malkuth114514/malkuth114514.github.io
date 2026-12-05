@@ -1,36 +1,42 @@
 name: 提交一个链接
-description: 推荐一个页面、工具或资源，审核后会出现在首页列表
+description: 推荐一个公开可访问的页面或工具，审核通过后会出现在首页列表
 title: "[链接] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 怎么填
+
+        **标题**：看最上面那个标题栏，已经预填了 `[链接]`，在后面补上页面名称就行，
+        例如 `[链接] 一个好用的取色器`。这个会作为列表里显示的标题。
+
+        **下面三项**：链接地址、简介、标签。只有「链接地址」是必填的。
+
+        提交前确认链接在无痕窗口里能直接打开（不需要登录）。
+
   - type: input
     id: url
     attributes:
       label: 链接地址
-      description: 完整的 http/https 地址
-      placeholder: https://example.com
+      description: 完整网址，http:// 或 https:// 开头，可以带路径和参数
+      placeholder: https://example.com/color-picker
     validations:
       required: true
-  - type: input
-    id: title
-    attributes:
-      label: 标题
-      description: 列表里显示的短标题
-      placeholder: 比如「一个好用的取色器」
-    validations:
-      required: true
+
   - type: textarea
     id: desc
     attributes:
-      label: 一句话说明
-      description: 可选，说明它是做什么的
-      placeholder: 三十字以内最好
+      label: 简介
+      description: 一两句话说明它是做什么的，会显示在标题下面
+      placeholder: 从屏幕任意位置取色，支持十六进制与 RGB 互转。
     validations:
       required: false
+
   - type: input
     id: tags
     attributes:
       label: 标签
-      description: 可选，逗号分隔
-      placeholder: tool, css
+      description: 逗号分隔，可留空，最多三个
+      placeholder: tool, design
     validations:
       required: false
