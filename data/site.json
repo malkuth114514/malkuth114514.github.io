@@ -1,0 +1,32 @@
+{
+  "name": "kiii",
+  "tagline": "fictum",
+  "intro": "喜欢把想法快速做成东西。这里放一些随手搭的页面、小工具和实验，能点、能跑、能用。",
+  "location": "China",
+  "email": "malkuth_114514@outlook.com",
+  "github": "https://github.com/malkuth114514",
+  "status": "持续更新中",
+  "projects": [
+    {
+      "title": "本站 / malkuth114514.github.io",
+      "desc": "纯静态个人站点，手写 HTML / CSS / JS，零依赖、零构建。工业风排版 + 4 个前端小工具 + 自带内容管理页。",
+      "url": "https://github.com/malkuth114514/malkuth114514.github.io",
+      "kind": "站点",
+      "tags": ["html", "css", "no-build"]
+    },
+    {
+      "title": "工具集合",
+      "desc": "JSON 格式化、Base64 编解码、时间戳转换、密码生成 —— 全部浏览器内完成，不上传任何数据。",
+      "url": "tools/",
+      "kind": "工具",
+      "tags": ["javascript", "privacy"]
+    },
+    {
+      "title": "内容管理页",
+      "desc": "填一个 GitHub Token 就能在浏览器里改这个站点的内容并直接提交，手机上也能用。",
+      "url": "admin.html",
+      "kind": "自用",
+      "tags": ["github-api"]
+    }
+  ]
+}

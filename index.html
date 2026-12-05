@@ -4,276 +4,223 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>kiii — fictum</title>
-<meta name="description" content="kiii 的个人主页 — 一些随手做的东西。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◐</text></svg>">
-<style>
-  :root{
-    --bg:#0b0c0f;
-    --bg-soft:#12141a;
-    --line:rgba(255,255,255,.09);
-    --line-strong:rgba(255,255,255,.16);
-    --text:#e8eaef;
-    --muted:#8b909c;
-    --accent:#8b7cf6;
-    --accent-2:#4fd1c5;
-    --radius:16px;
-    --max:960px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
+<meta name="description" content="kiii 的个人索引：一些随手做的页面、小工具和实验。纯静态、零依赖。">
+<meta name="author" content="kiii">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="canonical" href="https://malkuth114514.github.io/">
 
-  /* 背景光晕 */
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .glow::before,.glow::after{
-    content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.30;
-  }
-  .glow::before{
-    width:520px;height:520px;top:-180px;left:-120px;
-    background:radial-gradient(circle,var(--accent),transparent 68%);
-  }
-  .glow::after{
-    width:480px;height:480px;top:220px;right:-160px;
-    background:radial-gradient(circle,var(--accent-2),transparent 70%);opacity:.18;
-  }
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kiii">
+<meta property="og:title" content="kiii — fictum">
+<meta property="og:description" content="一些随手做的页面、小工具和实验。">
+<meta property="og:url" content="https://malkuth114514.github.io/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kiii — fictum">
+<meta name="twitter:description" content="一些随手做的页面、小工具和实验。">
 
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
-
-  /* 导航 */
-  header{
-    position:sticky;top:0;z-index:10;
-    backdrop-filter:blur(14px);
-    background:rgba(11,12,15,.66);
-    border-bottom:1px solid transparent;
-    transition:border-color .3s ease,background .3s ease;
-  }
-  header.scrolled{border-bottom-color:var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{font-weight:600;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:9px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-  .nav-links a{transition:color .2s}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:600px){.nav-links{gap:18px;font-size:13px}}
-
-  /* Hero */
-  .hero{padding:110px 0 88px}
-  .tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;color:var(--muted);
-    border:1px solid var(--line);border-radius:999px;
-    padding:6px 14px;margin-bottom:28px;
-    background:rgba(255,255,255,.02);
-  }
-  h1{
-    font-size:clamp(42px,8vw,76px);
-    line-height:1.04;
-    letter-spacing:-.035em;
-    font-weight:650;
-    margin-bottom:22px;
-  }
-  h1 .grad{
-    background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 92%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .lede{font-size:clamp(15px,2.2vw,18px);color:var(--muted);max-width:520px}
-  .lede b{color:var(--text);font-weight:500}
-  .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:11px 20px;border-radius:11px;font-size:14px;font-weight:500;
-    border:1px solid var(--line-strong);transition:all .22s ease;
-  }
-  .btn:hover{border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
-  .btn-primary{
-    background:linear-gradient(100deg,var(--accent),#6f5cf0);
-    border-color:transparent;color:#fff;
-    box-shadow:0 6px 24px -8px var(--accent);
-  }
-  .btn-primary:hover{box-shadow:0 10px 30px -8px var(--accent)}
-
-  /* 分区标题 */
-  .sec{padding:64px 0}
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;gap:16px}
-  h2{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .sec-head span{font-size:13px;color:var(--muted);opacity:.7}
-
-  /* 卡片 */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
-  .card{
-    position:relative;
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:24px;
-    background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.008));
-    transition:border-color .25s ease,transform .25s ease,background .25s ease;
-    overflow:hidden;
-  }
-  .card:hover{
-    border-color:var(--line-strong);
-    transform:translateY(-3px);
-    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
-  }
-  .card .ico{
-    width:36px;height:36px;border-radius:10px;
-    display:grid;place-items:center;font-size:16px;
-    background:rgba(139,124,246,.14);
-    border:1px solid rgba(139,124,246,.24);
-    margin-bottom:16px;
-  }
-  .card h3{font-size:16px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:8px}
-  .card p{font-size:13.5px;color:var(--muted);line-height:1.6}
-  .card .arrow{position:absolute;top:24px;right:22px;color:var(--muted);opacity:0;transition:all .25s;font-size:15px}
-  .card:hover .arrow{opacity:1;transform:translate(2px,-2px)}
-  .card.flat{cursor:default}
-  .card.flat:hover{transform:none}
-
-  /* 关于 */
-  .about{
-    border:1px solid var(--line);border-radius:var(--radius);
-    padding:32px;background:rgba(255,255,255,.018);
-    display:grid;grid-template-columns:1fr;gap:8px;
-  }
-  .about p{color:var(--muted);font-size:14.5px;max-width:620px}
-  .about p b{color:var(--text);font-weight:500}
-  .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--muted)}
-  .meta div{display:flex;flex-direction:column;gap:3px}
-  .meta strong{color:var(--text);font-weight:500;font-size:13.5px}
-
-  /* 页脚 */
-  footer{
-    border-top:1px solid var(--line);
-    margin-top:56px;padding:32px 0 48px;
-    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
-    font-size:13px;color:var(--muted);
-  }
-  .foot-links{display:flex;gap:20px}
-  .foot-links a:hover{color:var(--text)}
-
-  /* 入场动画 */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
-  }
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<div class="glow"></div>
+<body id="top">
 
-<header id="hd">
-  <div class="wrap">
-    <nav>
-      <a class="brand" href="#top"><span class="dot"></span>kiii</a>
-      <div class="nav-links">
-        <a href="#work">项目</a>
-        <a href="#about">关于</a>
-        <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="mark"></span>kiii</a>
+    <nav class="nav">
+      <a href="#index">索引</a>
+      <a href="#tools">工具</a>
+      <a href="#about">关于</a>
+      <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main>
 
   <section class="hero">
-    <div class="tag reveal">◐ &nbsp;随便写点、随便做点</div>
-    <h1 class="reveal">你好，我是 <span class="grad">kiii</span>。</h1>
-    <p class="lede reveal">
-      一个喜欢把想法快速做成东西的人。<br>
-      这里收集一些<b>随手搭的页面、小工具和实验</b>。
-    </p>
-    <div class="cta reveal">
-      <a class="btn btn-primary" href="#work">看看做了什么 →</a>
-      <a class="btn" href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Personal index / 2026</div>
+        <h1 class="display">kiii<em>.</em></h1>
+        <p class="hero-lede" id="intro">
+          喜欢把想法快速做成东西。这里放一些随手搭的页面、小工具和实验，能点、能跑、能用。
+        </p>
+      </div>
+      <dl class="spec" id="spec">
+        <div class="spec-row"><dt>Name</dt><dd id="s-name">kiii</dd></div>
+        <div class="spec-row"><dt>Alias</dt><dd id="s-alias">fictum</dd></div>
+        <div class="spec-row"><dt>Location</dt><dd id="s-loc">China</dd></div>
+        <div class="spec-row"><dt>Contact</dt><dd id="s-mail">malkuth_114514@outlook.com</dd></div>
+        <div class="spec-row"><dt>Status</dt><dd id="s-status">持续更新中</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="sec" id="work">
-    <div class="sec-head reveal">
-      <h2>项目 / 工具</h2>
-      <span>持续更新中</span>
+  <section class="sec" id="index">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>索引 · Index</h2>
+        <span class="count" id="p-count">003 项</span>
+      </div>
+      <div class="rows" id="projects">
+        <a class="row" href="https://github.com/malkuth114514/malkuth114514.github.io" target="_blank" rel="noopener">
+          <div class="idx">001</div>
+          <div>
+            <h3>本站 / malkuth114514.github.io<span class="arrow">↗</span></h3>
+            <p>纯静态个人站点，手写 HTML / CSS / JS，零依赖、零构建。</p>
+          </div>
+          <div class="kind">站点</div>
+        </a>
+        <a class="row" href="tools/">
+          <div class="idx">002</div>
+          <div>
+            <h3>工具集合<span class="arrow">↗</span></h3>
+            <p>JSON 格式化、Base64、时间戳、密码生成，全部在浏览器内完成。</p>
+          </div>
+          <div class="kind">工具</div>
+        </a>
+        <a class="row" href="admin.html">
+          <div class="idx">003</div>
+          <div>
+            <h3>内容管理页<span class="arrow">↗</span></h3>
+            <p>填一个 GitHub Token 就能在浏览器里改站点内容并提交。</p>
+          </div>
+          <div class="kind">自用</div>
+        </a>
+      </div>
     </div>
-    <div class="grid">
-      <a class="card reveal" href="https://github.com/malkuth114514" target="_blank" rel="noopener">
-        <span class="arrow">↗</span>
-        <div class="ico">◇</div>
-        <h3>第一个项目</h3>
-        <p>把这里换成你的项目简介，一两句话说明它解决了什么问题。</p>
-      </a>
-      <a class="card reveal" href="https://github.com/malkuth114514" target="_blank" rel="noopener">
-        <span class="arrow">↗</span>
-        <div class="ico">◈</div>
-        <h3>小工具</h3>
-        <p>在线可用的单页工具，纯前端，打开即用，不需要安装任何东西。</p>
-      </a>
-      <div class="card flat reveal">
-        <div class="ico">○</div>
-        <h3>待添加</h3>
-        <p>新的想法正在排队。想加什么，改一下这份 HTML 就行。</p>
+  </section>
+
+  <section class="sec" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>工具 · Tools</h2>
+        <span class="count">004</span>
+      </div>
+      <div class="tools-grid">
+        <a class="tool" href="tools/json.html">
+          <div class="n">01</div>
+          <h3>JSON 格式化</h3>
+          <p>格式化、压缩、语法校验，出错时给出位置。</p>
+        </a>
+        <a class="tool" href="tools/base64.html">
+          <div class="n">02</div>
+          <h3>Base64</h3>
+          <p>UTF-8 安全的编解码，中文和 emoji 都不会乱码。</p>
+        </a>
+        <a class="tool" href="tools/timestamp.html">
+          <div class="n">03</div>
+          <h3>时间戳转换</h3>
+          <p>Unix 时间与日期互转，实时显示当前时间戳。</p>
+        </a>
+        <a class="tool" href="tools/password.html">
+          <div class="n">04</div>
+          <h3>密码生成</h3>
+          <p>自定义长度与字符集，本地生成不上传。</p>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="sec" id="about">
-    <div class="sec-head reveal">
-      <h2>关于</h2>
-    </div>
-    <div class="about reveal">
-      <p>
-        名字取自 <b>fictum</b> —— 拉丁语里的「被塑造出来的东西」。<br>
-        相信做出来的东西比说出来的话更有意思，所以这里大多是<b>能点、能跑、能用</b>的小玩意儿。
-      </p>
-      <div class="meta">
-        <div><strong>所在地</strong><span>China</span></div>
-        <div><strong>在做</strong><span>随手做点东西</span></div>
-        <div><strong>联系</strong><span>malkuth_114514@outlook.com</span></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>关于 · About</h2>
+        <span class="count">note</span>
+      </div>
+      <div style="padding:26px 0 6px;max-width:70ch">
+        <p class="muted" style="font-family:var(--sans);font-size:14.5px;line-height:1.8;margin:0">
+          名字取自 <strong style="color:var(--fg)">fictum</strong> —— 拉丁语里的「被塑造出来的东西」。
+          相信做出来的东西比说出来的话更有意思，所以这里大多是能点、能跑、能用的玩意儿。
+        </p>
       </div>
     </div>
   </section>
 
-  <footer>
-    <span>© <span id="yr">2026</span> kiii · 用 HTML 手写</span>
-    <div class="foot-links">
-      <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub</a>
-      <a href="#top">回到顶部 ↑</a>
-    </div>
-  </footer>
-
 </main>
 
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="yr">2026</span> kiii · hand-written html</span>
+    <span style="display:flex;gap:18px">
+      <a href="admin.html">管理</a>
+      <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">Source</a>
+      <a href="#top">Top ↑</a>
+    </span>
+  </div>
+</footer>
+
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('yr').textContent = new Date().getFullYear();
 
-  const hd = document.getElementById('hd');
-  const onScroll = () => hd.classList.toggle('scrolled', window.scrollY > 8);
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+(async function () {
+  try {
+    const res = await fetch('data/site.json?t=' + Date.now(), {cache: 'no-store'});
+    if (!res.ok) throw new Error('fetch failed');
+    const d = await res.json();
 
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          const delay = Math.min(i * 70, 280);
-          setTimeout(() => e.target.classList.add('in'), delay);
-          io.unobserve(e.target);
+    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+    set('s-name', d.name);
+    set('s-alias', d.tagline);
+    set('s-loc', d.location);
+    set('s-mail', d.email);
+    set('s-status', d.status);
+    if (d.intro) document.getElementById('intro').textContent = d.intro;
+
+    if (Array.isArray(d.projects) && d.projects.length) {
+      const box = document.getElementById('projects');
+      box.innerHTML = '';
+      d.projects.forEach(function (p, i) {
+        var a = document.createElement('a');
+        a.className = 'row';
+        a.href = p.url || '#';
+        if (/^https?:/i.test(p.url || '')) { a.target = '_blank'; a.rel = 'noopener'; }
+
+        var idx = document.createElement('div');
+        idx.className = 'idx';
+        idx.textContent = String(i + 1).padStart(3, '0');
+
+        var mid = document.createElement('div');
+        var h3 = document.createElement('h3');
+        h3.textContent = p.title || '未命名';
+        var ar = document.createElement('span');
+        ar.className = 'arrow';
+        ar.textContent = ' ↗';
+        h3.appendChild(ar);
+        mid.appendChild(h3);
+
+        if (p.desc) {
+          var pp = document.createElement('p');
+          pp.textContent = p.desc;
+          mid.appendChild(pp);
         }
+        if (Array.isArray(p.tags) && p.tags.length) {
+          var tg = document.createElement('div');
+          tg.className = 'tags';
+          p.tags.forEach(function (t) {
+            var s = document.createElement('span');
+            s.className = 'tag';
+            s.textContent = t;
+            tg.appendChild(s);
+          });
+          mid.appendChild(tg);
+        }
+
+        var kind = document.createElement('div');
+        kind.className = 'kind';
+        kind.textContent = p.kind || '';
+
+        a.append(idx, mid, kind);
+        box.appendChild(a);
       });
-    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
-    items.forEach(el => io.observe(el));
-  } else {
-    items.forEach(el => el.classList.add('in'));
+      var c = document.getElementById('p-count');
+      if (c) c.textContent = String(d.projects.length).padStart(3, '0') + ' 项';
+    }
+  } catch (e) {
+    /* 静态兜底内容已写在 HTML 中 */
   }
+})();
 </script>
 </body>
 </html>

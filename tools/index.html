@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具 — kiii</title>
+<meta name="description" content="纯前端小工具集合：JSON、Base64、时间戳、密码生成。">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../"><span class="mark"></span>kiii</a>
+    <nav class="nav"><a href="../">首页</a><a href="./">工具</a></nav>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+  <a class="back" href="../">← home</a>
+  <div class="tool-head">
+    <h1>工具</h1>
+    <p>全部在浏览器里跑，不联网、不上传。可以收藏成工具栏，随时用。</p>
+  </div>
+
+  <div class="rows">
+    <a class="row" href="json.html">
+      <div class="idx">01</div>
+      <div>
+        <h3>JSON 格式化<span class="arrow">↗</span></h3>
+        <p>格式化、压缩、语法校验。解析失败时给出行列位置，方便定位。</p>
+      </div>
+      <div class="kind">text</div>
+    </a>
+    <a class="row" href="base64.html">
+      <div class="idx">02</div>
+      <div>
+        <h3>Base64<span class="arrow">↗</span></h3>
+        <p>UTF-8 安全的编解码，中文 emoji 都不乱码；支持 URL-safe 变体。</p>
+      </div>
+      <div class="kind">text</div>
+    </a>
+    <a class="row" href="timestamp.html">
+      <div class="idx">03</div>
+      <div>
+        <h3>时间戳转换<span class="arrow">↗</span></h3>
+        <p>Unix 时间戳与本地日期互转，实时显示当前秒级 / 毫秒级时间。</p>
+      </div>
+      <div class="kind">time</div>
+    </a>
+    <a class="row" href="password.html">
+      <div class="idx">04</div>
+      <div>
+        <h3>密码生成<span class="arrow">↗</span></h3>
+        <p>crypto 随机源，可自定义字符集与长度，批量生成并显示熵值。</p>
+      </div>
+      <div class="kind">security</div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="yr">2026</span> kiii</span>
+    <span><a href="../">返回首页</a></span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
