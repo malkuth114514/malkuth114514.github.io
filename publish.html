@@ -91,6 +91,14 @@
     padding:12px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);
   }
   .modal-foot label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .chk{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);cursor:pointer;margin-top:8px}
+  .chk input{accent-color:var(--acid);width:13px;height:13px;margin:0}
+  .iss-row .blk{
+    background:transparent;border:1px solid var(--line-2);color:var(--dim-2);
+    font-size:10px;letter-spacing:.06em;padding:3px 7px;flex:0 0 auto;transition:.15s;
+  }
+  .iss-row .blk:hover{color:#ff6b5e;border-color:#ff6b5e}
+  .iss-row .who{font-size:10.5px;color:var(--dim-2);margin-right:6px}
 </style>
 </head>
 <body>
@@ -176,6 +184,17 @@
 
           <hr class="rule" style="margin:16px 0">
 
+          <label class="f">自动回复</label>
+          <label class="chk"><input type="checkbox" id="arOn"> 导入 / 关闭时自动评论</label>
+          <input type="text" id="arOk" style="margin-top:7px" placeholder="收录文案">
+          <input type="text" id="arNo" style="margin-top:7px" placeholder="未收录文案">
+          <p class="hint">需要 Issues: Read and write 权限。</p>
+          <div class="toolbar" style="margin-top:9px">
+            <button class="btn sm ghost" id="clearBlocked" type="button">清空屏蔽名单</button>
+          </div>
+
+          <hr class="rule" style="margin:16px 0">
+
           <label class="f">提交说明</label>
           <input type="text" id="msg" value="links: update">
           <div class="toolbar" style="margin-top:12px">
@@ -217,7 +236,7 @@ var DEFAULT_CATS = [
   { id: 'misc', name: '其他' }
 ];
 
-var state = { sha: null, links: [], categories: DEFAULT_CATS.slice(), selected: {}, issues: [] };
+var state = { sha: null, links: [], categories: DEFAULT_CATS.slice(), selected: {}, issues: [], blocked: [] };
 
 function toast(t, err) {
   var el = $('toast');
@@ -565,46 +584,99 @@ $('openIssues').onclick = async function () {
     var res = await fetch(api('/issues?state=open&per_page=50&sort=created&direction=desc'), {headers: headers(c)});
     if (!res.ok) throw new Error('HTTP ' + res.status + (res.status === 403 ? ' 缺 Issues 权限' : ''));
     var arr = await res.json();
-    state.issues = arr.filter(function (x) { return !x.pull_request; });
-
-    var box = $('issueList');
-    box.innerHTML = '';
-    if (!state.issues.length) {
-      box.innerHTML = '<p class="empty">没有待处理的 Issue。</p>';
-    }
-    state.issues.forEach(function (iss) {
-      var p = parseIssue(iss.body);
-      var row = document.createElement('label');
-      row.className = 'iss-row';
-
-      var cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.value = iss.number;
-      cb.checked = !!p.url;
-      cb.onchange = syncImportCount;
-
-      var m = document.createElement('div');
-      m.className = 'm';
-      var t = document.createElement('span');
-      t.className = 't';
-      t.textContent = String(iss.title || '').replace(/^\s*\[链接\]\s*/, '') || '(无标题)';
-      var u = document.createElement('span');
-      u.className = 'u';
-      u.textContent = p.url ? p.url : '未解析到链接';
-      m.append(t, u);
-
-      row.append(cb, m);
-      box.appendChild(row);
+    state.issues = arr.filter(function (x) {
+      if (x.pull_request) return false;
+      var login = x.user && x.user.login;
+      if (login && state.blocked.indexOf(login) !== -1) return false;
+      return true;
     });
 
+    renderIssueRows();
     $('modal').hidden = false;
-    syncImportCount();
     setStatus('已连接');
   } catch (e) {
     setStatus('读取失败', 'err');
     toast(e.message || '读取失败', true);
   }
 };
+
+function renderIssueRows() {
+  var box = $('issueList');
+  box.innerHTML = '';
+  if (!state.issues.length) {
+    box.innerHTML = '<p class="empty">没有待处理的 Issue。</p>';
+    syncImportCount();
+    return;
+  }
+  state.issues.forEach(function (iss) {
+    var p = parseIssue(iss.body);
+    var row = document.createElement('label');
+    row.className = 'iss-row';
+
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = iss.number;
+    cb.checked = !!p.url;
+    cb.onchange = syncImportCount;
+
+    var m = document.createElement('div');
+    m.className = 'm';
+
+    var t = document.createElement('span');
+    t.className = 't';
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = iss.user ? '@' + iss.user.login : '';
+    t.appendChild(who);
+    t.appendChild(document.createTextNode(String(iss.title || '').replace(/^\s*\[链接\]\s*/, '') || '(无标题)'));
+
+    var u = document.createElement('span');
+    u.className = 'u';
+    u.textContent = p.url ? p.url : '未解析到链接';
+    m.append(t, u);
+
+    var blk = document.createElement('button');
+    blk.type = 'button';
+    blk.className = 'blk';
+    blk.textContent = '屏蔽';
+    blk.onclick = function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      blockUser(iss.user && iss.user.login);
+    };
+
+    row.append(cb, m, blk);
+    box.appendChild(row);
+  });
+  syncImportCount();
+}
+
+async function blockUser(login) {
+  if (!login) return;
+  if (!confirm('屏蔽 @' + login + '？\n其所有待处理 Issue 会被关闭，之后不再出现在导入列表。')) return;
+
+  if (state.blocked.indexOf(login) === -1) state.blocked.push(login);
+  localStorage.setItem('kiii.blocked', JSON.stringify(state.blocked));
+
+  var targets = state.issues.filter(function (x) { return x.user && x.user.login === login; });
+  for (var i = 0; i < targets.length; i++) await closeIssue(targets[i].number);
+
+  state.issues = state.issues.filter(function (x) { return !(x.user && x.user.login === login); });
+  renderIssueRows();
+  toast('已屏蔽 @' + login + ' · 关闭 ' + targets.length + ' 条');
+}
+
+async function commentIssue(num, text) {
+  if (!text) return;
+  var c = cfg();
+  try {
+    await fetch(api('/issues/' + num + '/comments'), {
+      method: 'POST',
+      headers: Object.assign({'Content-Type': 'application/json'}, headers(c)),
+      body: JSON.stringify({ body: text })
+    });
+  } catch (e) { /* 评论失败不影响主流程 */ }
+}
 
 function syncImportCount() {
   var all = $('issueList').querySelectorAll('input[type=checkbox]');
@@ -643,6 +715,10 @@ $('issImport').onclick = async function () {
     if (c.checked) nums.push(Number(c.value));
   });
 
+  var arOn = $('arOn').checked;
+  var arOk = $('arOk').value.trim();
+  var arNo = $('arNo').value.trim();
+
   var ok = 0, dup = 0;
   nums.forEach(function (n) {
     var iss = state.issues.filter(function (x) { return x.number === n; })[0];
@@ -659,8 +735,21 @@ $('issImport').onclick = async function () {
 
   var btn = $('issImport');
   btn.disabled = true;
-  btn.textContent = '处理中…';
-  for (var i = 0; i < rejects.length; i++) await closeIssue(rejects[i]);
+
+  var total = nums.length + rejects.length;
+  var done = 0;
+
+  for (var i = 0; i < nums.length; i++) {
+    if (arOn && arOk) await commentIssue(nums[i], arOk);
+    done++;
+    btn.textContent = '处理中 ' + done + '/' + total;
+  }
+  for (var j = 0; j < rejects.length; j++) {
+    if (arOn && arNo) await commentIssue(rejects[j], arNo);
+    await closeIssue(rejects[j]);
+    done++;
+    btn.textContent = '处理中 ' + done + '/' + total;
+  }
 
   $('modal').hidden = true;
   btn.textContent = '导入选中 (0)';
@@ -669,6 +758,7 @@ $('issImport').onclick = async function () {
   var msg = '导入 ' + ok + ' 条';
   if (dup) msg += ' · 重复 ' + dup;
   if (rejects.length) msg += ' · 关闭 ' + rejects.length + ' 条';
+  if (arOn && (arOk || arNo)) msg += ' · 已自动回复';
   toast(msg);
 };
 
@@ -767,6 +857,35 @@ async function commit() {
   $('c-repo').value = localStorage.getItem(LS_REPO) || 'malkuth114514/malkuth114514.github.io';
   $('c-branch').value = localStorage.getItem(LS_BRANCH) || 'main';
   $('c-cats').value = 'tool:工具, read:阅读, site:站点, misc:其他';
+
+  /* 黑名单与自动回复设置 */
+  try { state.blocked = JSON.parse(localStorage.getItem('kiii.blocked') || '[]'); } catch (e) { state.blocked = []; }
+  if (!Array.isArray(state.blocked)) state.blocked = [];
+
+  var ar = null;
+  try { ar = JSON.parse(localStorage.getItem('kiii.autoreply') || 'null'); } catch (e) {}
+  $('arOn').checked = ar ? !!ar.on : false;
+  $('arOk').value = (ar && ar.ok) || '已收录，感谢提交。';
+  $('arNo').value = (ar && ar.no) || '未通过审核，暂不收录，感谢提交。';
+
+  function saveAr() {
+    localStorage.setItem('kiii.autoreply', JSON.stringify({
+      on: $('arOn').checked,
+      ok: $('arOk').value.trim(),
+      no: $('arNo').value.trim()
+    }));
+  }
+  ['arOn', 'arOk', 'arNo'].forEach(function (id) {
+    $(id).addEventListener('change', saveAr);
+  });
+
+  $('clearBlocked').onclick = function () {
+    if (!state.blocked.length) { toast('名单是空的'); return; }
+    if (!confirm('清空屏蔽名单？共 ' + state.blocked.length + ' 人。')) return;
+    state.blocked = [];
+    localStorage.setItem('kiii.blocked', '[]');
+    toast('已清空屏蔽名单');
+  };
 
   renderCatOptions();
   renderList();
