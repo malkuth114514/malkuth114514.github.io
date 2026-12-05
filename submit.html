@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提交链接 — 一个小站</title>
+<meta name="description" content="向一个小站提交链接：通过 GitHub Issue 或邮件，审核后收录。">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="canonical" href="https://malkuth.xn--0iv.gay/submit.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('kiii.theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  .btn.off{opacity:.38;pointer-events:none}
+  .confirm{
+    display:flex;align-items:flex-start;gap:10px;margin-top:26px;
+    font-family:var(--sans);font-size:13px;color:var(--dim);line-height:1.6;cursor:pointer;
+  }
+  .confirm input{margin-top:2px;accent-color:var(--acid)}
+  .sub-h{display:flex;align-items:baseline;gap:12px;margin:52px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+  .sub-h h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);font-weight:600}
+  .sub-h span{font-size:10.5px;color:var(--dim-2);letter-spacing:.08em}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="mark"></span>一个小站</a>
+    <nav class="nav">
+      <a href="/">链接</a>
+      <a href="submit.html">提交</a>
+      <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+  <a class="back" href="/">← 返回列表</a>
+
+  <div class="tool-head">
+    <h1>提交链接</h1>
+    <p>
+      所有提交都会先经人工审核，确认可访问、内容与描述相符后才会出现在列表里。
+      请先阅读下面的规则，再选择一种方式提交。
+    </p>
+  </div>
+
+  <div class="ways">
+    <div class="way recommend">
+      <div class="k">Way 01 · 推荐</div>
+      <h3>GitHub Issue</h3>
+      <p>在表单里填写链接、简介与标签，提交后自动进入待审核列表。需要一个免费 GitHub 账号，全程约一分钟。</p>
+      <div class="act">
+        <a class="btn solid off" id="ghBtn" href="https://github.com/malkuth114514/malkuth114514.github.io/issues/new?template=link.yml"
+           target="_blank" rel="noopener">打开表单 ↗</a>
+      </div>
+    </div>
+
+    <div class="way">
+      <div class="k">Way 02</div>
+      <h3>电子邮箱</h3>
+      <p>没有 GitHub 账号也可以。用邮件发送，主题写成 <code style="font-family:var(--mono);font-size:11.5px;color:var(--acid)">[链接] 名称</code>，正文附上网址即可。</p>
+      <div class="act">
+        <a class="btn off" id="mailBtn" href="#">写邮件 →</a>
+      </div>
+    </div>
+  </div>
+
+  <label class="confirm">
+    <input type="checkbox" id="agree">
+    <span>我已阅读并同意下方的收录规则，确认提交的内容可公开访问、不含广告导流。</span>
+  </label>
+
+  <div class="sub-h">
+    <h2>表单怎么填</h2>
+    <span>GitHub 方式</span>
+  </div>
+
+  <table class="ftab">
+    <thead>
+      <tr><th>字段</th><th>填什么</th><th>例子</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>标题栏</td>
+        <td>页面或工具的名称。已预填 <code>[链接]</code>，只需在后面补名称，它会成为列表标题。</td>
+        <td><code>[链接] 一个好用的取色器</code></td>
+      </tr>
+      <tr>
+        <td>链接地址</td>
+        <td>完整网址，<code>http://</code> 或 <code>https://</code> 开头。必填。</td>
+        <td><code>https://example.com/color</code></td>
+      </tr>
+      <tr>
+        <td>简介</td>
+        <td>一两句话说明用途，显示在标题下方。可留空。</td>
+        <td><code>从屏幕任意位置取色</code></td>
+      </tr>
+      <tr>
+        <td>标签</td>
+        <td>逗号分隔，最多三个。可留空。</td>
+        <td><code>tool, design</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sub-h">
+    <h2>收录规则</h2>
+    <span>rules</span>
+  </div>
+
+  <ol class="steps" style="margin-top:18px">
+    <li>链接必须能在未登录状态下直接打开，不需要邀请码或注册。</li>
+    <li>内容要与标题、简介相符，不接受纯导流页、短链跳转和聚合站点。</li>
+    <li>不接受广告、返利、赌博及违法内容。</li>
+    <li>同一链接重复提交只保留一条；收录后不保证永久保留，失效会被移除。</li>
+  </ol>
+
+  <p class="muted" style="font-family:var(--sans);font-size:12.5px;line-height:1.8;margin-top:24px">
+    提交前建议用无痕窗口打开一次链接，确认可用。
+  </p>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="yr">2026</span> 一个小站 · hand-written html</span>
+    <span style="display:flex;gap:18px">
+      <a href="/">列表</a>
+      <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">Source</a>
+      <a href="#top">Top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* 主题切换 */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  function apply(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    btn.textContent = t === 'light' ? '◑' : '◐';
+    try { localStorage.setItem('kiii.theme', t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f3f2ee' : '#0a0a0b');
+  }
+  var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  apply(cur);
+  btn.onclick = function () {
+    apply(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  };
+})();
+
+/* 邮件模板 */
+(function () {
+  var to = 'malkuth_114514@outlook.com';
+  var subject = '[链接] ';
+  var body = [
+    '链接地址：',
+    '',
+    '标题：',
+    '',
+    '简介：',
+    '',
+    '标签：'
+  ].join('\n');
+
+  var mail = document.getElementById('mailBtn');
+  mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+  var agree = document.getElementById('agree');
+  var gh = document.getElementById('ghBtn');
+
+  function sync() {
+    var ok = agree.checked;
+    gh.classList.toggle('off', !ok);
+    mail.classList.toggle('off', !ok);
+    gh.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    mail.setAttribute('aria-disabled', ok ? 'false' : 'true');
+  }
+  agree.addEventListener('change', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
