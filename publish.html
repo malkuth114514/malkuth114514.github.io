@@ -148,9 +148,13 @@
           </div>
 
           <label class="f">GitHub Token</label>
-          <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+          <div style="display:flex;gap:6px">
+            <input type="password" id="token" placeholder="github_pat_…" autocomplete="off" spellcheck="false" style="flex:1;min-width:0">
+            <button class="btn sm ghost" id="eyeBtn" type="button" style="flex:0 0 auto">显示</button>
+          </div>
           <div class="toolbar" style="margin-top:9px">
             <button class="btn sm" id="saveToken">保存并连接</button>
+            <button class="btn sm ghost" id="testConn">测试</button>
             <button class="btn sm ghost" id="forget">忘记</button>
           </div>
           <p class="hint">
@@ -308,7 +312,7 @@ function cfg() {
     owner: parts[0] || '',
     repo: parts[1] || '',
     branch: ($('c-branch').value || 'main').trim(),
-    token: $('token').value.trim()
+    token: ($('token').value || '').replace(/\s+/g, '')
   };
 }
 function api(path) {
@@ -936,7 +940,10 @@ async function commit() {
 
   $('saveToken').onclick = function () {
     fixTokenSlot();
-    localStorage.setItem(LS_TOKEN, $('token').value.trim());
+    var tk = ($('token').value || '').replace(/\s+/g, '');
+    $('token').value = tk;
+    if (tk && tk.length < 20) { toast('这看起来不像 GitHub token（长度 ' + tk.length + '）', true); return; }
+    localStorage.setItem(LS_TOKEN, tk);
     localStorage.setItem(LS_REPO, $('c-repo').value.trim());
     localStorage.setItem(LS_BRANCH, $('c-branch').value.trim());
     loadRemote(false);
@@ -954,6 +961,46 @@ async function commit() {
     loadRemote(false);
   };
   $('commit').onclick = commit;
+
+  $('eyeBtn').onclick = function () {
+    var t = $('token');
+    var show = t.type === 'password';
+    t.type = show ? 'text' : 'password';
+    $('eyeBtn').textContent = show ? '隐藏' : '显示';
+  };
+
+  $('testConn').onclick = async function () {
+    fixTokenSlot();
+    var c = cfg();
+    if (!c.token) { toast('先填 Token', true); return; }
+    if (!c.owner || !c.repo) { toast('仓库要写成 owner/repo', true); return; }
+
+    setStatus('测试中…');
+    try {
+      var res = await fetch('https://api.github.com/repos/' + c.owner + '/' + c.repo, {headers: headers(c)});
+      var j = null;
+      try { j = await res.json(); } catch (e) {}
+
+      if (res.ok) {
+        setStatus('Token 有效', 'ok');
+        var canWrite = !!(j.permissions && j.permissions.push);
+        toast('连接正常 · ' + (j.full_name || c.repo) + ' · ' + (canWrite ? '可写' : '只读（缺 Contents 写权限）'));
+        return;
+      }
+
+      var msg = (j && j.message) ? j.message : ('HTTP ' + res.status);
+      var tip = '';
+      if (res.status === 401) tip = 'Token 无效或已过期';
+      else if (res.status === 403) tip = '权限不足：Contents 需设为 Read and write';
+      else if (res.status === 404) tip = '仓库不存在，或 token 的 Repository access 没勾这个仓库';
+
+      setStatus('失败 ' + res.status, 'err');
+      toast((tip ? tip + ' · ' : '') + msg, true);
+    } catch (e) {
+      setStatus('网络错误', 'err');
+      toast('请求失败：' + e.message, true);
+    }
+  };
 
   if (t) { fixTokenSlot(); loadRemote(true); }
 })();
