@@ -1,11 +1,18 @@
 {
   "updated": "2026-12-05",
+  "categories": [
+    { "id": "tool", "name": "工具" },
+    { "id": "read", "name": "阅读" },
+    { "id": "site", "name": "站点" },
+    { "id": "misc", "name": "其他" }
+  ],
   "links": [
     {
       "title": "kiii — 链接",
       "url": "https://malkuth.xn--0iv.gay/",
       "desc": "本站首页，汇总经审核的公开链接。",
       "tags": ["site"],
+      "category": "site",
       "added": "2026-12-05"
     }
   ]

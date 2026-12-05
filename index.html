@@ -64,7 +64,14 @@
         <h2>链接</h2>
         <span class="count" id="count">—</span>
       </div>
-      <div class="rows" id="list">
+      <div class="filters">
+        <div class="search">
+          <span class="ico">/</span>
+          <input id="q" type="search" placeholder="搜索标题、描述、标签或域名" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="list">
         <noscript><p class="muted" style="padding:22px 0">需要启用 JavaScript 才能加载链接列表。</p></noscript>
       </div>
     </div>
@@ -186,36 +193,130 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     return a;
   }
 
+  /* ---------- 数据与视图 ---------- */
+  var DATA = { links: [], categories: [] };
+  var view = { q: '', cat: 'all' };
+
+  function norm(s) { return String(s == null ? '' : s).toLowerCase(); }
+
+  function catName(id) {
+    for (var i = 0; i < DATA.categories.length; i++) {
+      if (DATA.categories[i].id === id) return DATA.categories[i].name;
+    }
+    return '其他';
+  }
+
+  function filtered() {
+    var q = norm(view.q).trim();
+    var out = DATA.links.filter(function (it) {
+      var c = it.category || 'misc';
+      if (view.cat !== 'all' && c !== view.cat) return false;
+      if (!q) return true;
+      var hay = norm([it.title, it.desc, it.url, (it.tags || []).join(' ')].join(' '));
+      return hay.indexOf(q) !== -1;
+    });
+    out.sort(function (a, b) { return String(b.added || '').localeCompare(String(a.added || '')); });
+    return out;
+  }
+
+  function chip(label, value, count) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (view.cat === value ? ' on' : '');
+    b.appendChild(document.createTextNode(label));
+    var n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = count;
+    b.appendChild(n);
+    b.onclick = function () { view.cat = value; render(); };
+    return b;
+  }
+
+  function renderChips() {
+    var box = document.getElementById('chips');
+    box.innerHTML = '';
+    box.appendChild(chip('全部', 'all', DATA.links.length));
+    DATA.categories.forEach(function (c) {
+      var n = DATA.links.filter(function (it) { return (it.category || 'misc') === c.id; }).length;
+      box.appendChild(chip(c.name, c.id, n));
+    });
+  }
+
+  function render() {
+    var list = filtered();
+    var box = document.getElementById('list');
+    box.innerHTML = '';
+    document.getElementById('count').textContent = String(list.length).padStart(3, '0');
+
+    if (!list.length) {
+      box.appendChild(el('p', 'empty', view.q ? '没有匹配「' + view.q + '」的链接。' : '这个分类下还没有内容。'));
+      return;
+    }
+
+    var groups = {};
+    list.forEach(function (it) {
+      var c = it.category || 'misc';
+      if (!groups[c]) groups[c] = [];
+      groups[c].push(it);
+    });
+
+    var order = DATA.categories.map(function (c) { return c.id; });
+    Object.keys(groups).forEach(function (k) {
+      if (order.indexOf(k) === -1) order.push(k);
+    });
+
+    var n = 0;
+    order.forEach(function (cid) {
+      var items = groups[cid];
+      if (!items || !items.length) return;
+
+      var head = el('div', 'cat-head');
+      head.appendChild(el('h3', null, catName(cid)));
+      head.appendChild(el('span', 'n', items.length + ' 条'));
+      box.appendChild(head);
+
+      items.forEach(function (it) {
+        n++;
+        box.appendChild(renderLink(it, n));
+      });
+    });
+  }
+
+  var searchInput = document.getElementById('q');
+  searchInput.addEventListener('input', function () {
+    view.q = searchInput.value;
+    render();
+  });
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      view.q = '';
+      render();
+      searchInput.blur();
+    }
+  });
+
   fetch('data/links.json?t=' + Date.now(), {cache: 'no-store'})
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (d) {
-      var list = (d.links || []).slice().sort(function (a, b) {
-        return String(b.added || '').localeCompare(String(a.added || ''));
-      });
+      DATA.links = Array.isArray(d.links) ? d.links : [];
+      DATA.categories = Array.isArray(d.categories) ? d.categories : [];
+      renderChips();
+      render();
 
-      var box = document.getElementById('list');
-      if (!list.length) {
-        box.innerHTML = '<p class="muted" style="padding:22px 0">还没有链接。</p>';
-        return;
-      }
-      box.innerHTML = '';
-      var frag = document.createDocumentFragment();
-      list.forEach(function (it, i) {
-        frag.appendChild(renderLink(it, i));
-      });
-      box.appendChild(frag);
-
-      document.getElementById('count').textContent = String(list.length).padStart(3, '0');
-      document.getElementById('s-count').textContent = list.length + ' 条';
-      var upd = d.updated || (list[0] && list[0].added) || '';
+      document.getElementById('s-count').textContent = DATA.links.length + ' 条';
+      var upd = d.updated || (DATA.links[0] && DATA.links[0].added) || '';
       document.getElementById('s-updated').textContent = upd || '—';
     })
     .catch(function (e) {
       var box = document.getElementById('list');
       box.innerHTML = '';
-      var p = el('p', 'muted', '加载失败：' + e.message);
-      p.style.padding = '22px 0';
-      box.appendChild(p);
+      box.appendChild(el('p', 'empty', '加载失败：' + e.message));
     });
 })();
 </script>
