@@ -11,11 +11,12 @@ kiii 的链接索引站 · 纯静态、零依赖、零构建，手写 HTML/CSS/J
 
 ```
 index.html                     链接索引首页，数据从 data/links.json 渲染
-manage.html                    独立管理页（编辑 / 发布），noindex
 assets/style.css               共享样式（工业风：等宽字体 + 细网格 + 酸性绿）
 data/links.json                链接数据
 .github/ISSUE_TEMPLATE/link.yml  访客投稿表单
 ```
+
+> 管理页不在本仓库，见下一节。
 
 ## 链接投稿流程
 
@@ -24,14 +25,16 @@ data/links.json                链接数据
 3. 点「发布到 GitHub」写入 `data/links.json`
 4. Pages 约 1 分钟后更新
 
-## 管理页
+## 管理（不进仓库）
 
-访问 `/manage.html`，需要 GitHub fine-grained token：
+管理页只保存在本机工作区，它的上一级目录：`../admin-local.html`。
 
-- 仓库：`malkuth114514/malkuth114514.github.io`
-- 权限：`Contents: Read and write`
+双击用浏览器打开即可，通过 GitHub API 直接读写 `data/links.json`，改完点「发布到 GitHub」。
 
-Token 只存本机 `localStorage`，可用「忘记」清除。管理页有 `noindex`，尚未从任何页面链接过去。
+- 需要 fine-grained token，权限只有 `Contents: Read and write`，且只授权这一个仓库
+- Token 存在本机浏览器 localStorage，可随时用「忘记」清除
+- 页面不在公网，访客访问不到，因此不存在管理界面暴露、也没有任何人能通过网页写入
+- 即使 token 泄露，影响范围也只是这一个仓库的内容文件，改动仍会留痕在 commit 历史里
 
 ## 本地预览
 
