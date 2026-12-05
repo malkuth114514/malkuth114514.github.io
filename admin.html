@@ -66,7 +66,7 @@
       </div>
 
       <div class="a-card" style="margin-top:18px">
-        <h2>项目 / 索引项</h2>
+        <h2>仓库条目</h2>
         <div class="in">
           <div id="list"></div>
           <button class="btn sm" id="add">+ 添加一项</button>
@@ -123,7 +123,7 @@
 <script>
 var $ = function (id) { return document.getElementById(id); };
 var LS_TOKEN = 'kiii.gh.token', LS_REPO = 'kiii.gh.repo', LS_BRANCH = 'kiii.gh.branch';
-var state = { sha: null, projects: [] };
+var state = { sha: null, repos: [] };
 
 /* ---------- 基础 ---------- */
 function toast(t, err) {
@@ -173,14 +173,38 @@ function headers(c) {
   };
 }
 
-/* ---------- 项目编辑 ---------- */
+/* ---------- 仓库条目编辑 ---------- */
+function field(ph, val) {
+  var n = document.createElement('input');
+  n.type = 'text';
+  n.placeholder = ph || '';
+  n.value = val == null ? '' : val;
+  return n;
+}
+
+function area(ph, val) {
+  var n = document.createElement('textarea');
+  n.placeholder = ph || '';
+  n.value = val == null ? '' : val;
+  return n;
+}
+
+function row(cols, nodes) {
+  var d = document.createElement('div');
+  d.style.display = 'grid';
+  d.style.gridTemplateColumns = cols;
+  d.style.gap = '8px';
+  nodes.forEach(function (n) { d.appendChild(n); });
+  return d;
+}
+
 function renderList() {
   var box = $('list');
   box.innerHTML = '';
-  if (!state.projects.length) {
-    box.innerHTML = '<p class="hint" style="margin:0 0 12px">还没有项目，点下面添加。</p>';
+  if (!state.repos.length) {
+    box.innerHTML = '<p class="hint" style="margin:0 0 12px">还没有条目，点下面添加。</p>';
   }
-  state.projects.forEach(function (p, i) {
+  state.repos.forEach(function (r, i) {
     var wrap = document.createElement('div');
     wrap.className = 'item';
 
@@ -199,52 +223,52 @@ function renderList() {
     var f = document.createElement('div');
     f.className = 'fields';
 
-    var title = document.createElement('input');
-    title.type = 'text'; title.placeholder = '标题'; title.value = p.title || '';
+    var title = field('仓库名 / 标题', r.title);
+    var alias = field('别名（副标题）', r.alias);
+    var repo = field('源码链接 https://github.com/…', r.repo);
+    var home = field('在线地址，如 tools/ 或 /', r.home);
+    var version = field('v1.0.0', r.version);
+    var lang = field('语言 / 技术栈', r.lang);
+    var status = field('active / wip / archived', r.status);
+    var desc = area('简介', r.desc);
+    var feats = area('功能点，每行一条', (r.features || []).join('\n'));
+    var topics = field('标签，逗号分隔', (r.topics || []).join(', '));
 
-    var row2 = document.createElement('div');
-    row2.style.display = 'grid';
-    row2.style.gridTemplateColumns = '1fr 110px';
-    row2.style.gap = '8px';
-    var url = document.createElement('input');
-    url.type = 'text'; url.placeholder = '链接，如 tools/json.html'; url.value = p.url || '';
-    var kind = document.createElement('input');
-    kind.type = 'text'; kind.placeholder = '类型'; kind.value = p.kind || '';
-    row2.append(url, kind);
-
-    var desc = document.createElement('textarea');
-    desc.placeholder = '一句话简介';
-    desc.value = p.desc || '';
-
-    var tags = document.createElement('input');
-    tags.type = 'text';
-    tags.placeholder = '标签，逗号分隔：html, css';
-    tags.value = (p.tags || []).join(', ');
-
-    f.append(title, row2, desc, tags);
+    f.append(
+      row('1fr 1fr', [title, alias]),
+      row('1fr 1fr', [repo, home]),
+      row('1fr 1fr 1fr', [version, lang, status]),
+      desc, feats, topics
+    );
     wrap.append(head, f);
 
-    title.oninput = function () { state.projects[i].title = title.value; };
-    url.oninput = function () { state.projects[i].url = url.value; };
-    kind.oninput = function () { state.projects[i].kind = kind.value; };
-    desc.oninput = function () { state.projects[i].desc = desc.value; };
-    tags.oninput = function () {
-      state.projects[i].tags = tags.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    function bind(node, key) {
+      node.oninput = function () { state.repos[i][key] = node.value; };
+    }
+    bind(title, 'title'); bind(alias, 'alias'); bind(repo, 'repo'); bind(home, 'home');
+    bind(version, 'version'); bind(lang, 'lang'); bind(status, 'status'); bind(desc, 'desc');
+
+    feats.oninput = function () {
+      state.repos[i].features = feats.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    };
+    topics.oninput = function () {
+      state.repos[i].topics = topics.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
     };
 
     acts.onclick = function (e) {
       var b = e.target.closest('[data-act]');
       if (!b) return;
       var act = b.dataset.act;
-      if (act === 'del') state.projects.splice(i, 1);
-      if (act === 'up' && i > 0) state.projects.splice(i - 1, 0, state.projects.splice(i, 1)[0]);
-      if (act === 'down' && i < state.projects.length - 1) state.projects.splice(i + 1, 0, state.projects.splice(i, 1)[0]);
+      if (act === 'del') state.repos.splice(i, 1);
+      if (act === 'up' && i > 0) state.repos.splice(i - 1, 0, state.repos.splice(i, 1)[0]);
+      if (act === 'down' && i < state.repos.length - 1) state.repos.splice(i + 1, 0, state.repos.splice(i, 1)[0]);
       renderList();
     };
 
     box.appendChild(wrap);
   });
 }
+
 
 /* ---------- 数据 <-> 表单 ---------- */
 function fillForm(d) {
@@ -255,7 +279,21 @@ function fillForm(d) {
   $('f-github').value = d.github || '';
   $('f-status').value = d.status || '';
   $('f-intro').value = d.intro || '';
-  state.projects = Array.isArray(d.projects) ? JSON.parse(JSON.stringify(d.projects)) : [];
+  if (Array.isArray(d.repos)) {
+    state.repos = JSON.parse(JSON.stringify(d.repos));
+  } else if (Array.isArray(d.projects)) {
+    // 兼容旧结构
+    state.repos = d.projects.map(function (p) {
+      return {
+        title: p.title || '', alias: '', desc: p.desc || '',
+        repo: /^https?:/i.test(p.url || '') ? p.url : '',
+        home: p.url || '', version: '', lang: '', status: 'active',
+        features: [], topics: p.tags || []
+      };
+    });
+  } else {
+    state.repos = [];
+  }
   renderList();
 }
 
@@ -268,7 +306,7 @@ function collect() {
     email: $('f-email').value.trim(),
     github: $('f-github').value.trim(),
     status: $('f-status').value.trim(),
-    projects: state.projects
+    repos: state.repos
   };
 }
 
@@ -362,7 +400,10 @@ async function commit() {
   };
   $('commit').onclick = commit;
   $('add').onclick = function () {
-    state.projects.push({title: '', desc: '', url: '', kind: '', tags: []});
+    state.repos.push({
+      title: '', alias: '', desc: '', repo: '', home: '',
+      version: '', lang: '', status: 'active', features: [], topics: []
+    });
     renderList();
     var items = $('list').querySelectorAll('.item');
     var last = items[items.length - 1];
@@ -372,7 +413,7 @@ async function commit() {
   // 先用站内 JSON 填个底，避免空白
   fetch('data/site.json?t=' + Date.now(), {cache: 'no-store'})
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (d && !state.projects.length) fillForm(d); })
+    .then(function (d) { if (d && !state.repos.length) fillForm(d); })
     .catch(function () { renderList(); });
 
   if (t) loadRemote(true);

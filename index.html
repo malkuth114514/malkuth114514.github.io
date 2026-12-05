@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kiii — fictum</title>
-<meta name="description" content="kiii 的个人索引：一些随手做的页面、小工具和实验。纯静态、零依赖。">
+<title>kiii — 项目与仓库</title>
+<meta name="description" content="kiii 的仓库与项目索引：静态站点、浏览器内小工具、内容管理。零依赖、无后端，源码公开。">
 <meta name="author" content="kiii">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://malkuth.xn--0iv.gay/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="kiii">
-<meta property="og:title" content="kiii — fictum">
-<meta property="og:description" content="一些随手做的页面、小工具和实验。">
+<meta property="og:title" content="kiii — 项目与仓库">
+<meta property="og:description" content="静态站点、浏览器内小工具、内容管理。零依赖、无后端，源码公开。">
 <meta property="og:url" content="https://malkuth.xn--0iv.gay/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="kiii — fictum">
-<meta name="twitter:description" content="一些随手做的页面、小工具和实验。">
+<meta name="twitter:title" content="kiii — 项目与仓库">
+<meta name="twitter:description" content="静态站点、浏览器内小工具、内容管理。零依赖、无后端。">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -28,7 +28,7 @@
   <div class="wrap topbar-in">
     <a class="brand" href="/"><span class="mark"></span>kiii</a>
     <nav class="nav">
-      <a href="#index">索引</a>
+      <a href="#repos">仓库</a>
       <a href="#tools">工具</a>
       <a href="#about">关于</a>
       <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub ↗</a>
@@ -41,53 +41,30 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Personal index / 2026</div>
+        <div class="eyebrow">Project index / 2026</div>
         <h1 class="display">kiii<em>.</em></h1>
         <p class="hero-lede" id="intro">
-          喜欢把想法快速做成东西。这里放一些随手搭的页面、小工具和实验，能点、能跑、能用。
+          这里收着我写的一些东西：静态站点、浏览器里跑的小工具。全部零依赖、无后端、代码公开。
         </p>
       </div>
-      <dl class="spec" id="spec">
+      <dl class="spec">
         <div class="spec-row"><dt>Name</dt><dd id="s-name">kiii</dd></div>
         <div class="spec-row"><dt>Alias</dt><dd id="s-alias">fictum</dd></div>
-        <div class="spec-row"><dt>Location</dt><dd id="s-loc">China</dd></div>
+        <div class="spec-row"><dt>Stack</dt><dd>HTML · CSS · JS</dd></div>
         <div class="spec-row"><dt>Contact</dt><dd id="s-mail">malkuth_114514@outlook.com</dd></div>
         <div class="spec-row"><dt>Status</dt><dd id="s-status">持续更新中</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="sec" id="index">
+  <section class="sec" id="repos">
     <div class="wrap">
       <div class="sec-head">
-        <h2>索引 · Index</h2>
-        <span class="count" id="p-count">003 项</span>
+        <h2>仓库 · Repositories</h2>
+        <span class="count" id="r-count">003</span>
       </div>
-      <div class="rows" id="projects">
-        <a class="row" href="https://github.com/malkuth114514/malkuth114514.github.io" target="_blank" rel="noopener">
-          <div class="idx">001</div>
-          <div>
-            <h3>本站 / malkuth114514.github.io<span class="arrow">↗</span></h3>
-            <p>纯静态个人站点，手写 HTML / CSS / JS，零依赖、零构建。</p>
-          </div>
-          <div class="kind">站点</div>
-        </a>
-        <a class="row" href="tools/">
-          <div class="idx">002</div>
-          <div>
-            <h3>工具集合<span class="arrow">↗</span></h3>
-            <p>JSON 格式化、Base64、时间戳、密码生成，全部在浏览器内完成。</p>
-          </div>
-          <div class="kind">工具</div>
-        </a>
-        <a class="row" href="admin.html">
-          <div class="idx">003</div>
-          <div>
-            <h3>内容管理页<span class="arrow">↗</span></h3>
-            <p>填一个 GitHub Token 就能在浏览器里改站点内容并提交。</p>
-          </div>
-          <div class="kind">自用</div>
-        </a>
+      <div class="repo-list" id="list">
+        <noscript><p class="muted" style="padding:22px 0">需要启用 JavaScript 才能加载仓库列表。</p></noscript>
       </div>
     </div>
   </section>
@@ -102,7 +79,7 @@
         <a class="tool" href="tools/json.html">
           <div class="n">01</div>
           <h3>JSON 格式化</h3>
-          <p>格式化、压缩、语法校验，出错时给出位置。</p>
+          <p>格式化、压缩、语法校验，出错时给出行列位置。</p>
         </a>
         <a class="tool" href="tools/base64.html">
           <div class="n">02</div>
@@ -132,7 +109,7 @@
       <div style="padding:26px 0 6px;max-width:70ch">
         <p class="muted" style="font-family:var(--sans);font-size:14.5px;line-height:1.8;margin:0">
           名字取自 <strong style="color:var(--fg)">fictum</strong> —— 拉丁语里的「被塑造出来的东西」。
-          相信做出来的东西比说出来的话更有意思，所以这里大多是能点、能跑、能用的玩意儿。
+          这里的项目都是手工写的，没有框架、没有构建步骤，克隆下来双击就能跑。
         </p>
       </div>
     </div>
@@ -154,72 +131,120 @@
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-(async function () {
-  try {
-    const res = await fetch('data/site.json?t=' + Date.now(), {cache: 'no-store'});
-    if (!res.ok) throw new Error('fetch failed');
-    const d = await res.json();
-
-    const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
-    set('s-name', d.name);
-    set('s-alias', d.tagline);
-    set('s-loc', d.location);
-    set('s-mail', d.email);
-    set('s-status', d.status);
-    if (d.intro) document.getElementById('intro').textContent = d.intro;
-
-    if (Array.isArray(d.projects) && d.projects.length) {
-      const box = document.getElementById('projects');
-      box.innerHTML = '';
-      d.projects.forEach(function (p, i) {
-        var a = document.createElement('a');
-        a.className = 'row';
-        a.href = p.url || '#';
-        if (/^https?:/i.test(p.url || '')) { a.target = '_blank'; a.rel = 'noopener'; }
-
-        var idx = document.createElement('div');
-        idx.className = 'idx';
-        idx.textContent = String(i + 1).padStart(3, '0');
-
-        var mid = document.createElement('div');
-        var h3 = document.createElement('h3');
-        h3.textContent = p.title || '未命名';
-        var ar = document.createElement('span');
-        ar.className = 'arrow';
-        ar.textContent = ' ↗';
-        h3.appendChild(ar);
-        mid.appendChild(h3);
-
-        if (p.desc) {
-          var pp = document.createElement('p');
-          pp.textContent = p.desc;
-          mid.appendChild(pp);
-        }
-        if (Array.isArray(p.tags) && p.tags.length) {
-          var tg = document.createElement('div');
-          tg.className = 'tags';
-          p.tags.forEach(function (t) {
-            var s = document.createElement('span');
-            s.className = 'tag';
-            s.textContent = t;
-            tg.appendChild(s);
-          });
-          mid.appendChild(tg);
-        }
-
-        var kind = document.createElement('div');
-        kind.className = 'kind';
-        kind.textContent = p.kind || '';
-
-        a.append(idx, mid, kind);
-        box.appendChild(a);
-      });
-      var c = document.getElementById('p-count');
-      if (c) c.textContent = String(d.projects.length).padStart(3, '0') + ' 项';
-    }
-  } catch (e) {
-    /* 静态兜底内容已写在 HTML 中 */
+(function () {
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
   }
+
+  function isExternal(u) { return /^https?:/i.test(u || ''); }
+
+  function renderRepo(r, i) {
+    var art = el('article', 'repo');
+
+    /* 左栏 */
+    var left = el('div');
+    left.appendChild(el('div', 'repo-idx', String(i + 1).padStart(3, '0') + ' / REPOSITORY'));
+
+    var head = el('div', 'repo-head');
+    var h3 = el('h3', 'repo-name');
+    var link = el('a', null, r.title || 'untitled');
+    link.href = r.repo || '#';
+    if (isExternal(r.repo)) { link.target = '_blank'; link.rel = 'noopener'; }
+    h3.appendChild(link);
+    head.appendChild(h3);
+    if (r.version) head.appendChild(el('span', 'ver', r.version));
+    left.appendChild(head);
+
+    if (r.alias) left.appendChild(el('p', 'alias', r.alias));
+    if (r.desc) left.appendChild(el('p', 'repo-desc', r.desc));
+
+    if (Array.isArray(r.features) && r.features.length) {
+      var ul = el('ul', 'feat');
+      r.features.forEach(function (f) { ul.appendChild(el('li', null, f)); });
+      left.appendChild(ul);
+    }
+
+    if (Array.isArray(r.topics) && r.topics.length) {
+      var tp = el('div', 'topics');
+      r.topics.forEach(function (t) { tp.appendChild(el('span', 'tag', t)); });
+      left.appendChild(tp);
+    }
+
+    /* 右栏 */
+    var side = el('aside', 'repo-side');
+    var dl = el('dl', null);
+    dl.style.margin = '0';
+
+    function kv(k, v, cls) {
+      var row = el('div', 'kv');
+      row.appendChild(el('dt', null, k));
+      var dd = el('dd', cls || null, v);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    }
+
+    if (r.lang) kv('Lang', r.lang);
+    if (r.status) kv('Status', r.status === 'active' ? '● active' : r.status, r.status === 'active' ? 'live' : null);
+    if (r.updated) kv('Updated', r.updated);
+    if (r.repo) {
+      try { kv('Repo', new URL(r.repo).pathname.split('/').slice(1, 3).join('/')); } catch (e) {}
+    }
+    side.appendChild(dl);
+
+    var acts = el('div', 'repo-links');
+    if (r.repo) {
+      var a1 = el('a', 'btn sm', 'Source ↗');
+      a1.href = r.repo; a1.target = '_blank'; a1.rel = 'noopener';
+      acts.appendChild(a1);
+    }
+    if (r.home) {
+      var a2 = el('a', 'btn sm ghost', '访问 ↗');
+      a2.href = r.home;
+      if (isExternal(r.home)) { a2.target = '_blank'; a2.rel = 'noopener'; }
+      acts.appendChild(a2);
+    }
+    if (acts.children.length) side.appendChild(acts);
+
+    art.append(left, side);
+    return art;
+  }
+
+  fetch('data/site.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (d) {
+      var set = function (id, v) {
+        var n = document.getElementById(id);
+        if (n && v) n.textContent = v;
+      };
+      set('s-name', d.name);
+      set('s-alias', d.tagline);
+      set('s-mail', d.email);
+      set('s-status', d.status);
+      if (d.intro) document.getElementById('intro').textContent = d.intro;
+
+      var list = document.getElementById('list');
+      var repos = d.repos || [];
+      if (!repos.length) {
+        list.appendChild(el('p', 'muted', '还没有项目。'));
+        return;
+      }
+      list.innerHTML = '';
+      var frag = document.createDocumentFragment();
+      repos.forEach(function (r, i) { frag.appendChild(renderRepo(r, i)); });
+      list.appendChild(frag);
+      var c = document.getElementById('r-count');
+      if (c) c.textContent = String(repos.length).padStart(3, '0');
+    })
+    .catch(function (e) {
+      var list = document.getElementById('list');
+      list.innerHTML = '';
+      var p = el('p', 'muted', '内容加载失败：' + e.message);
+      p.style.padding = '22px 0';
+      list.appendChild(p);
+    });
 })();
 </script>
 </body>

@@ -226,3 +226,43 @@ textarea.code{font-family:var(--mono);font-size:12.5px}
 .item .fields{display:grid;gap:8px}
 .item .fields input,.item .fields textarea{font-size:12.5px;padding:7px 9px}
 .item textarea{min-height:52px}
+
+/* ---------- 仓库卡片（项目中心） ---------- */
+.repo-list{border-top:1px solid var(--line-2)}
+.repo{
+  display:grid;grid-template-columns:1fr;gap:20px;
+  padding:clamp(22px,4vw,34px) 2px;border-bottom:1px solid var(--line);
+}
+@media(min-width:860px){
+  .repo{grid-template-columns:1fr 280px;gap:clamp(28px,5vw,56px)}
+}
+.repo-idx{font-size:10.5px;letter-spacing:.14em;color:var(--dim-2);margin-bottom:10px}
+.repo-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.repo-name{font-size:clamp(18px,2.4vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.repo-name a{transition:color .16s}
+.repo-name a:hover{color:var(--acid)}
+.ver{
+  font-size:10px;letter-spacing:.08em;border:1px solid var(--line-2);
+  padding:1px 6px;color:var(--dim);white-space:nowrap;
+}
+.alias{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);margin:0 0 12px}
+.repo-desc{font-family:var(--sans);font-size:13.8px;line-height:1.78;color:var(--dim);margin:0;max-width:62ch}
+.feat{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.feat li{
+  font-family:var(--sans);font-size:12.8px;line-height:1.6;color:var(--dim);
+  padding-left:15px;position:relative;
+}
+.feat li::before{
+  content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--acid);
+}
+.repo-side{border-top:1px solid var(--line);padding-top:16px}
+@media(min-width:860px){
+  .repo-side{border-top:0;border-left:1px solid var(--line);padding-top:0;padding-left:24px}
+}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11px}
+.kv dt{color:var(--dim-2);letter-spacing:.09em;text-transform:uppercase;margin:0}
+.kv dd{margin:0;color:var(--fg);text-align:right}
+.kv .live{color:var(--acid)}
+.repo-links{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+

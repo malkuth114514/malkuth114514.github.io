@@ -1,32 +1,62 @@
 {
   "name": "kiii",
   "tagline": "fictum",
-  "intro": "喜欢把想法快速做成东西。这里放一些随手搭的页面、小工具和实验，能点、能跑、能用。",
+  "intro": "这里收着我写的一些东西：静态站点、浏览器里跑的小工具。全部零依赖、无后端、代码公开。",
   "location": "China",
   "email": "malkuth_114514@outlook.com",
   "github": "https://github.com/malkuth114514",
   "status": "持续更新中",
-  "projects": [
+  "repos": [
     {
-      "title": "本站 / malkuth114514.github.io",
-      "desc": "纯静态个人站点，手写 HTML / CSS / JS，零依赖、零构建。工业风排版 + 4 个前端小工具 + 自带内容管理页。",
-      "url": "https://github.com/malkuth114514/malkuth114514.github.io",
-      "kind": "站点",
-      "tags": ["html", "css", "no-build"]
+      "title": "malkuth114514.github.io",
+      "alias": "个人站点 / 项目中心",
+      "desc": "手写 HTML/CSS/JS 的静态站点，工业风排版，零依赖零构建。一份 CSS 撑起全部页面，内含 4 个前端工具和一个能直接提交内容的管理页。",
+      "repo": "https://github.com/malkuth114514/malkuth114514.github.io",
+      "home": "/",
+      "version": "v2.0.0",
+      "lang": "HTML / CSS / JS",
+      "status": "active",
+      "features": [
+        "极简工业风设计系统，单文件 CSS 变量驱动",
+        "4 个纯前端工具，数据不出浏览器",
+        "内容管理页直接用 GitHub API 提交",
+        "自定义域名 + Pages 自动部署"
+      ],
+      "topics": ["static-site", "no-build", "github-pages"]
     },
     {
-      "title": "工具集合",
-      "desc": "JSON 格式化、Base64 编解码、时间戳转换、密码生成 —— 全部浏览器内完成，不上传任何数据。",
-      "url": "tools/",
-      "kind": "工具",
-      "tags": ["javascript", "privacy"]
+      "title": "tools",
+      "alias": "浏览器内小工具集",
+      "desc": "JSON 格式化、Base64 编解码、时间戳转换、密码生成。纯前端实现，无第三方依赖，不发起任何网络请求。",
+      "repo": "https://github.com/malkuth114514/malkuth114514.github.io/tree/main/tools",
+      "home": "tools/",
+      "version": "v1.0.0",
+      "lang": "JavaScript",
+      "status": "active",
+      "features": [
+        "JSON 解析失败给出行列位置",
+        "Base64 走 TextEncoder，中文 emoji 不乱码",
+        "密码生成用 crypto 拒绝采样，无取模偏差",
+        "全部支持键盘操作与一键复制"
+      ],
+      "topics": ["frontend", "utility", "privacy"]
     },
     {
-      "title": "内容管理页",
-      "desc": "填一个 GitHub Token 就能在浏览器里改这个站点的内容并直接提交，手机上也能用。",
-      "url": "admin.html",
-      "kind": "自用",
-      "tags": ["github-api"]
+      "title": "admin",
+      "alias": "站点内容管理",
+      "desc": "在浏览器里编辑站点内容并通过 GitHub API 直接提交，不需要本地环境。适合在手机上临时改一段文案或加一个项目。",
+      "repo": "https://github.com/malkuth114514/malkuth114514.github.io/blob/main/admin.html",
+      "home": "admin.html",
+      "version": "v1.0.0",
+      "lang": "JavaScript",
+      "status": "active",
+      "features": [
+        "Token 仅存本机 localStorage",
+        "读取线上内容，带 sha 提交防冲突",
+        "项目条目可增删、上下排序",
+        "提交后 1 分钟自动发布"
+      ],
+      "topics": ["github-api", "self-hosted"]
     }
   ]
 }
