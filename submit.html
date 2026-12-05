@@ -27,6 +27,27 @@
   .sub-h{display:flex;align-items:baseline;gap:12px;margin:52px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
   .sub-h h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);font-weight:600}
   .sub-h span{font-size:10.5px;color:var(--dim-2);letter-spacing:.08em}
+
+  .mailrow{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    border:1px solid var(--line-2);padding:9px 11px;background:var(--bg);
+  }
+  .mailrow code{
+    font-family:var(--mono);font-size:12.5px;color:var(--fg);
+    letter-spacing:.02em;word-break:break-all;flex:1;
+  }
+  .tpl{
+    margin:10px 0 0;padding:12px;background:var(--bg);border:1px solid var(--line);
+    color:var(--dim);font-family:var(--mono);font-size:11.5px;line-height:1.8;
+    white-space:pre-wrap;word-break:break-all;overflow:auto;max-height:190px;
+  }
+  .warn{
+    font-family:var(--sans);font-size:12.2px;line-height:1.7;color:var(--dim);
+    border-left:2px solid var(--acid);padding:2px 0 2px 10px;margin:0;
+  }
+  .warn.soft{border-left-color:var(--line-2);color:var(--dim-2)}
+  .warn code{font-family:var(--mono);font-size:11.5px;color:var(--acid)}
+  .warn b{color:var(--fg);font-weight:600}
 </style>
 </head>
 <body id="top">
@@ -68,9 +89,31 @@
     <div class="way">
       <div class="k">Way 02</div>
       <h3>电子邮箱</h3>
-      <p>没有 GitHub 账号也可以。用邮件发送，主题写成 <code style="font-family:var(--mono);font-size:11.5px;color:var(--acid)">[链接] 名称</code>，正文附上网址即可。</p>
+      <p>把下面的模板复制到邮件正文，按格式填好后发送到：</p>
+
+      <div class="mailrow">
+        <code id="mailAddr">malkuth_114514@outlook.com</code>
+        <button class="btn sm ghost" id="copyMail" type="button">复制</button>
+      </div>
+
+      <pre class="tpl" id="mailTpl">主题：[链接] 页面名称
+
+链接地址：https://
+标题：
+简介：
+标签：</pre>
+      <button class="btn sm ghost" id="copyTpl" type="button">复制模板</button>
+
+      <p class="warn">
+        必须严格按上述格式书写：主题需含 <code>[链接]</code>，正文需包含链接地址、标题两项。
+        格式不符或信息缺失的邮件一律按垃圾邮件处理，不作回复。
+      </p>
+      <p class="warn soft">
+        邮件方式为人工处理，<b>不保证速度</b>，可能延迟数天。急用请走 GitHub 方式。
+      </p>
+
       <div class="act">
-        <a class="btn off" id="mailBtn" href="#">写邮件 →</a>
+        <a class="btn off" id="mailBtn" href="#">打开邮件客户端</a>
       </div>
     </div>
   </div>
@@ -141,6 +184,8 @@
   </div>
 </footer>
 
+<div class="toast" id="toast">已复制</div>
+
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -161,22 +206,44 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   };
 })();
 
-/* 邮件模板 */
+/* 邮箱与模板复制 */
 (function () {
   var to = 'malkuth_114514@outlook.com';
-  var subject = '[链接] ';
-  var body = [
-    '链接地址：',
-    '',
-    '标题：',
-    '',
-    '简介：',
-    '',
-    '标签：'
-  ].join('\n');
+  var tplText = document.getElementById('mailTpl').textContent;
 
   var mail = document.getElementById('mailBtn');
-  mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  mail.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[链接] ') + '&body=' + encodeURIComponent(tplText);
+
+  var toastEl = document.getElementById('toast');
+  function toast(t) {
+    toastEl.textContent = t;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 1500);
+  }
+
+  function copyText(text, label) {
+    function done() { toast(label + ' 已复制'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.getElementById('copyMail').onclick = function () { copyText(to, '邮箱'); };
+  document.getElementById('copyTpl').onclick = function () { copyText(tplText, '模板'); };
 
   var agree = document.getElementById('agree');
   var gh = document.getElementById('ghBtn');

@@ -6,7 +6,7 @@
 <title>发布 — 一个小站</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%2312d18a'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script>
   (function () {
@@ -17,28 +17,80 @@
   })();
 </script>
 <style>
+  /* 管理页固定绿色主题，不随站点主色变化 */
+  :root{--acid:#12d18a;--acid-hover:#2ee5a0;--on-acid:#04140d}
+  html[data-theme="light"]{--acid:#0f9c68;--acid-hover:#0b7f55;--on-acid:#ffffff}
+
   .hint{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--dim-2);margin:8px 0 0}
   .hint code{font-family:var(--mono);font-size:11.5px;color:var(--acid);background:var(--bg-3);padding:1px 5px}
   .hint a{color:var(--acid);text-decoration:underline;text-underline-offset:2px}
   .statusline{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--dim-2);letter-spacing:.04em}
   .bulb{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:0 0 auto}
-  .bulb.on{background:var(--acid);box-shadow:0 0 8px rgba(215,255,62,.55)}
+  .bulb.on{background:var(--acid);box-shadow:0 0 8px rgba(18,209,138,.55)}
   .bulb.err{background:#ff6b5e}
   .sticky-side{position:sticky;top:76px}
-  .row-actions{display:flex;gap:5px}
-  .icon-btn{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line-2);background:transparent;color:var(--dim);font-size:11px;transition:.15s}
-  .icon-btn:hover{color:var(--fg);border-color:var(--fg)}
-  .icon-btn.danger:hover{color:#ff6b5e;border-color:#ff6b5e}
-  .item{border:1px solid var(--line);padding:12px;margin-bottom:10px;background:var(--bg)}
-  .item .ih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
-  .item .ih b{font-size:11px;letter-spacing:.1em;color:var(--dim-2);font-weight:500}
-  .item .fields{display:grid;gap:7px}
-  .item .fields input{font-size:12.5px;padding:7px 9px}
-  .item textarea{min-height:46px;font-size:12.5px;padding:7px 9px}
-  .item .meta{font-size:10.5px;color:var(--dim-2);letter-spacing:.06em;margin-top:7px;display:flex;justify-content:space-between;gap:10px}
-  .item .meta a{color:var(--dim-2)}
-  .item .meta a:hover{color:var(--acid)}
-  .counter{font-size:11px;color:var(--dim-2);letter-spacing:.08em}
+
+  .bulk{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:10px 12px;border:1px solid var(--line-2);border-bottom:0;background:var(--bg-2);
+    font-size:11.5px;color:var(--dim);letter-spacing:.04em;
+  }
+  .bulk label{display:flex;align-items:center;gap:7px;cursor:pointer}
+  .bulk .sp{flex:1}
+  .bulk select{width:auto;padding:5px 8px;font-size:11.5px}
+  .bulk .n{color:var(--fg);font-family:var(--mono)}
+
+  .grp{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .grp-head{
+    display:flex;align-items:baseline;gap:9px;
+    padding:14px 12px 9px;background:var(--bg);border-bottom:1px solid var(--line-2);
+    position:sticky;top:52px;z-index:5;
+  }
+  .grp-head h3{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);font-weight:600;margin:0}
+  .grp-head .c{font-size:10px;color:var(--dim-2);letter-spacing:.08em}
+
+  .item{background:var(--bg);border-bottom:1px solid var(--line)}
+  .item-line{display:grid;grid-template-columns:auto 34px 1fr auto;gap:10px;align-items:center;padding:10px 12px}
+  .item-line input[type=checkbox]{accent-color:var(--acid);width:13px;height:13px;margin:0}
+  .item-line .idx{font-size:10.5px;color:var(--dim-2);letter-spacing:.08em}
+  .item-line .ttl{font-size:13px;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item-line .ttl em{font-style:normal;color:var(--dim-2);font-size:11.5px;margin-left:8px}
+  .item-line .x{
+    background:transparent;border:1px solid var(--line-2);color:var(--dim);
+    font-size:10.5px;letter-spacing:.08em;padding:4px 9px;transition:.15s;
+  }
+  .item-line .x:hover{color:var(--fg);border-color:var(--fg)}
+  .item-body{padding:0 12px 14px;display:grid;gap:7px}
+  .item-body[hidden]{display:none}
+  .item-body input,.item-body textarea,.item-body select{font-size:12.5px;padding:7px 9px}
+  .item-body textarea{min-height:44px}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .row-3{display:grid;grid-template-columns:1fr 1fr 130px;gap:7px}
+  .empty{padding:26px 12px;color:var(--dim-2);font-size:12.5px}
+  @media(max-width:700px){.row-2,.row-3{grid-template-columns:1fr}.item-line{grid-template-columns:auto 1fr auto}}
+
+  .modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal[hidden]{display:none}
+  .modal-box{width:min(620px,100%);max-height:82vh;display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--line-2)}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);
+  }
+  .modal-head button{background:transparent;border:0;color:var(--dim);font-size:15px;line-height:1}
+  .modal-head button:hover{color:var(--fg)}
+  .modal-body{overflow:auto;padding:2px 0}
+  .iss-row{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+  .iss-row:hover{background:var(--bg-3)}
+  .iss-row input{accent-color:var(--acid);margin-top:3px}
+  .iss-row .m{flex:1;min-width:0}
+  .iss-row .t{font-size:12.8px;color:var(--fg);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .iss-row .u{font-size:11px;color:var(--dim-2);display:block;word-break:break-all;margin-top:2px}
+  .modal-foot{
+    display:flex;align-items:center;gap:12px;justify-content:space-between;
+    padding:12px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);
+  }
+  .modal-foot label{display:flex;align-items:center;gap:7px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -47,7 +99,7 @@
   <div class="wrap topbar-in">
     <a class="brand" href="/"><span class="mark"></span>一个小站 / publish</a>
     <nav class="nav">
-      <a href="https://malkuth.xn--0iv.gay/" target="_blank">看站点 ↗</a>
+      <a href="/" target="_blank">看站点 ↗</a>
       <a href="https://github.com/malkuth114514/malkuth114514.github.io/issues" target="_blank" rel="noopener">投稿 Issues ↗</a>
     </nav>
   </div>
@@ -57,29 +109,27 @@
   <div class="eyebrow" style="margin-bottom:16px">Admin / publish</div>
   <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
     <h1 style="font-size:clamp(24px,4vw,34px);letter-spacing:-.03em">内容发布</h1>
-    <span class="counter" id="counter">— 条</span>
+    <span class="mono-xs" id="counter">—</span>
   </div>
   <p class="hint" style="max-width:64ch;font-size:13.5px">
-    编辑下方条目 → 提交到 GitHub → Pages 约 1 分钟后更新。Token 仅存本机浏览器。
+    编辑 → 发布到 GitHub → 约 1 分钟后线上更新。Token 只存本机浏览器。
   </p>
 
-  <div class="a-grid" style="margin-top:24px">
+  <div class="a-grid" style="margin-top:22px">
 
-    <!-- 左：已发布内容容器 -->
     <div>
-      <div class="a-card">
-        <h2>已发布 · Published</h2>
-        <div class="in">
-          <div id="list"></div>
-          <div class="toolbar" style="margin-top:4px">
-            <button class="btn sm" id="add">+ 添加一条</button>
-            <button class="btn sm ghost" id="importIssues">从 Issue 导入</button>
-          </div>
-        </div>
+      <div class="bulk">
+        <label><input type="checkbox" id="selAll"> 全选</label>
+        <span>已选 <span class="n" id="selCount">0</span></span>
+        <span class="sp"></span>
+        <select id="bulkCat"></select>
+        <button class="btn sm ghost" id="bulkApply" type="button">设为该分类</button>
+        <button class="btn sm ghost" id="bulkDel" type="button">删除选中</button>
       </div>
+
+      <div id="list"></div>
     </div>
 
-    <!-- 右：Admin 发布栏 -->
     <aside>
       <div class="a-card sticky-side">
         <h2>Admin</h2>
@@ -89,13 +139,13 @@
           </div>
 
           <label class="f">GitHub Token</label>
-          <input type="password" id="token" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+          <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
           <div class="toolbar" style="margin-top:9px">
             <button class="btn sm" id="saveToken">保存并连接</button>
             <button class="btn sm ghost" id="forget">忘记</button>
           </div>
           <p class="hint">
-            权限只需 <code>Contents: Read and write</code>。
+            Contents: RW 必填；导入 Issue 还需 Issues: Read。
             <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 ↗</a>
           </p>
 
@@ -107,13 +157,22 @@
           <input type="text" id="c-branch" placeholder="main">
           <div class="toolbar" style="margin-top:12px">
             <button class="btn sm ghost" id="load">读取线上内容</button>
+            <button class="btn sm ghost" id="openIssues">从 Issue 导入</button>
           </div>
 
           <hr class="rule" style="margin:16px 0">
 
           <label class="f">分类 · id:名称</label>
-          <input type="text" id="c-cats" placeholder="tool:工具, read:阅读, site:站点">
-          <p class="hint">逗号分隔，顺序就是页面上的分组顺序。</p>
+          <input type="text" id="c-cats" placeholder="tool:工具, read:阅读">
+          <p class="hint">逗号分隔，顺序即页面分组顺序。</p>
+
+          <hr class="rule" style="margin:16px 0">
+
+          <label class="f">粘贴导入（邮件内容）</label>
+          <textarea id="pasteBox" placeholder="主题：[链接] 名称&#10;链接地址：https://…&#10;标题：…&#10;简介：…&#10;标签：a, b&#10;&#10;多条用 --- 分隔"></textarea>
+          <div class="toolbar" style="margin-top:9px">
+            <button class="btn sm ghost" id="parseBtn">解析并加入</button>
+          </div>
 
           <hr class="rule" style="margin:16px 0">
 
@@ -129,19 +188,39 @@
   </div>
 </main>
 
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>选择要导入的 Issue</span>
+      <button id="modalClose" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="issueList"></div>
+    <div class="modal-foot">
+      <label><input type="checkbox" id="issAll"> 全选</label>
+      <button class="btn solid sm" id="issImport" disabled>导入选中 (0)</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">已保存</div>
 
 <script>
 var $ = function (id) { return document.getElementById(id); };
 var LS_TOKEN = 'kiii.gh.token', LS_REPO = 'kiii.gh.repo', LS_BRANCH = 'kiii.gh.branch';
+var DEFAULT_CATS = [
+  { id: 'tool', name: '工具' },
+  { id: 'read', name: '阅读' },
+  { id: 'site', name: '站点' },
+  { id: 'misc', name: '其他' }
+];
 
-var state = { sha: null, links: [], categories: [] };
+var state = { sha: null, links: [], categories: DEFAULT_CATS.slice(), selected: {}, issues: [] };
 
-/* ---------- 基础 ---------- */
 function toast(t, err) {
   var el = $('toast');
   el.textContent = t;
   el.style.background = err ? '#ff6b5e' : '';
+  el.style.color = err ? '#fff' : '';
   el.classList.add('show');
   clearTimeout(el._t);
   el._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
@@ -184,119 +263,207 @@ function headers(c) {
   };
 }
 
-/* ---------- 渲染已发布内容 ---------- */
-function renderList() {
-  var box = $('list');
-  box.innerHTML = '';
-  $('counter').textContent = state.links.length + ' 条';
-
-  if (!state.links.length) {
-    box.innerHTML = '<p class="hint" style="margin:0 0 12px">还没有内容，点下面添加。</p>';
-    return;
+function catName(id) {
+  for (var i = 0; i < state.categories.length; i++) {
+    if (state.categories[i].id === id) return state.categories[i].name;
   }
+  return '其他';
+}
+function hostOf(u) {
+  try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+}
 
-  state.links.forEach(function (it, i) {
-    var wrap = document.createElement('div');
-    wrap.className = 'item';
-
-    var head = document.createElement('div');
-    head.className = 'ih';
-    var lbl = document.createElement('b');
-    lbl.textContent = String(i + 1).padStart(3, '0');
-    var acts = document.createElement('div');
-    acts.className = 'row-actions';
-    acts.innerHTML =
-      '<button class="icon-btn" data-act="up" title="上移">↑</button>' +
-      '<button class="icon-btn" data-act="down" title="下移">↓</button>' +
-      '<button class="icon-btn danger" data-act="del" title="删除">✕</button>';
-    head.append(lbl, acts);
-
-    var f = document.createElement('div');
-    f.className = 'fields';
-
-    function mk(ph, val) {
-      var n = document.createElement('input');
-      n.type = 'text';
-      n.placeholder = ph;
-      n.value = val == null ? '' : val;
-      return n;
-    }
-
-    var title = mk('标题', it.title);
-    var url = mk('链接地址 https://…', it.url);
-    var desc = document.createElement('textarea');
-    desc.placeholder = '一句话说明';
-    desc.value = it.desc || '';
-    var tags = mk('标签，逗号分隔', (it.tags || []).join(', '));
-    var added = mk('日期 YYYY-MM-DD', it.added);
-
-    var catSel = document.createElement('select');
-    catSel.style.cssText = 'width:100%;padding:7px 9px;background:var(--bg);border:1px solid var(--line-2);color:var(--fg);font-size:12.5px;font-family:inherit';
-    var cats = state.categories.slice();
-    var cur = it.category || 'misc';
-    var has = false;
-    cats.forEach(function (c) { if (c.id === cur) has = true; });
-    if (!has) cats.push({ id: cur, name: cur });
-    cats.forEach(function (c) {
-      var o = document.createElement('option');
-      o.value = c.id;
-      o.textContent = c.name;
-      catSel.appendChild(o);
-    });
-    catSel.value = cur;
-    catSel.onchange = function () { state.links[i].category = catSel.value; };
-
-    f.append(title, url, desc, tags, catSel, added);
-
-    var meta = document.createElement('div');
-    meta.className = 'meta';
-    var left = document.createElement('span');
-    left.textContent = it.added ? 'added ' + it.added : 'no date';
-    var right = document.createElement('a');
-    right.href = it.url || '#';
-    right.target = '_blank';
-    right.rel = 'noopener';
-    right.textContent = '打开 ↗';
-    meta.append(left, right);
-
-    wrap.append(head, f, meta);
-
-    title.oninput = function () { state.links[i].title = title.value; };
-    url.oninput = function () {
-      state.links[i].url = url.value;
-      right.href = url.value || '#';
-    };
-    desc.oninput = function () { state.links[i].desc = desc.value; };
-    tags.oninput = function () {
-      state.links[i].tags = tags.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
-    };
-    added.oninput = function () { state.links[i].added = added.value.trim(); };
-
-    acts.onclick = function (e) {
-      var b = e.target.closest('[data-act]');
-      if (!b) return;
-      var act = b.dataset.act;
-      if (act === 'del') state.links.splice(i, 1);
-      if (act === 'up' && i > 0) state.links.splice(i - 1, 0, state.links.splice(i, 1)[0]);
-      if (act === 'down' && i < state.links.length - 1) state.links.splice(i + 1, 0, state.links.splice(i, 1)[0]);
-      renderList();
-    };
-
-    box.appendChild(wrap);
+function renderCatOptions() {
+  var sel = $('bulkCat');
+  sel.innerHTML = '';
+  state.categories.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.name;
+    sel.appendChild(o);
   });
 }
 
-/* ---------- 分类 / Issue 导入 ---------- */
-function parseCats() {
-  var raw = ($('c-cats').value || '').trim();
-  if (!raw) return state.categories.slice();
-  return raw.split(/[,，]/).map(function (s) {
-    s = s.trim();
-    if (!s) return null;
-    var i = s.indexOf(':');
-    if (i < 0) return { id: s, name: s };
-    return { id: s.slice(0, i).trim(), name: s.slice(i + 1).trim() };
-  }).filter(Boolean);
+function itemEl(it, i) {
+  var wrap = document.createElement('div');
+  wrap.className = 'item';
+
+  var line = document.createElement('div');
+  line.className = 'item-line';
+
+  var cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = !!state.selected[i];
+  cb.onchange = function () {
+    if (cb.checked) state.selected[i] = true; else delete state.selected[i];
+    updateBulk();
+  };
+
+  var idx = document.createElement('span');
+  idx.className = 'idx';
+  idx.textContent = String(i + 1).padStart(3, '0');
+
+  var ttl = document.createElement('span');
+  ttl.className = 'ttl';
+  ttl.appendChild(document.createTextNode(it.title || '(无标题)'));
+  var em = document.createElement('em');
+  em.textContent = hostOf(it.url);
+  ttl.appendChild(em);
+
+  var btn = document.createElement('button');
+  btn.className = 'x';
+  btn.type = 'button';
+  btn.textContent = '编辑';
+
+  line.append(cb, idx, ttl, btn);
+
+  var body = document.createElement('div');
+  body.className = 'item-body';
+  body.hidden = true;
+
+  function mk(ph, val) {
+    var n = document.createElement('input');
+    n.type = 'text';
+    n.placeholder = ph;
+    n.value = val == null ? '' : val;
+    return n;
+  }
+
+  var title = mk('标题', it.title);
+  var url = mk('链接地址 https://…', it.url);
+  var r2 = document.createElement('div');
+  r2.className = 'row-2';
+  r2.append(title, url);
+
+  var desc = document.createElement('textarea');
+  desc.placeholder = '一句话说明';
+  desc.value = it.desc || '';
+
+  var catSel = document.createElement('select');
+  var cur = it.category || 'misc';
+  var cats = state.categories.slice();
+  var has = false;
+  cats.forEach(function (c) { if (c.id === cur) has = true; });
+  if (!has) cats.push({ id: cur, name: cur });
+  cats.forEach(function (c) {
+    var o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.name;
+    catSel.appendChild(o);
+  });
+  catSel.value = cur;
+
+  var tags = mk('标签，逗号分隔', (it.tags || []).join(', '));
+  var added = mk('日期 YYYY-MM-DD', it.added);
+
+  var r3 = document.createElement('div');
+  r3.className = 'row-3';
+  r3.append(catSel, tags, added);
+
+  body.append(r2, desc, r3);
+
+  title.oninput = function () {
+    state.links[i].title = title.value;
+    ttl.childNodes[0].nodeValue = title.value || '(无标题)';
+  };
+  url.oninput = function () {
+    state.links[i].url = url.value;
+    em.textContent = hostOf(url.value);
+  };
+  desc.oninput = function () { state.links[i].desc = desc.value; };
+  catSel.onchange = function () { state.links[i].category = catSel.value; renderList(); };
+  tags.oninput = function () {
+    state.links[i].tags = tags.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+  };
+  added.oninput = function () { state.links[i].added = added.value.trim(); };
+
+  btn.onclick = function () {
+    body.hidden = !body.hidden;
+    btn.textContent = body.hidden ? '编辑' : '收起';
+  };
+
+  wrap.append(line, body);
+  return wrap;
+}
+
+function renderList() {
+  var box = $('list');
+  box.innerHTML = '';
+  $('counter').textContent = '共 ' + state.links.length + ' 条';
+
+  if (!state.links.length) {
+    box.innerHTML = '<p class="empty">还没有内容。用右侧「粘贴导入」或「从 Issue 导入」添加。</p>';
+    updateBulk();
+    return;
+  }
+
+  var groups = {};
+  state.links.forEach(function (it, i) {
+    var c = it.category || 'misc';
+    if (!groups[c]) groups[c] = [];
+    groups[c].push(i);
+  });
+
+  var order = state.categories.map(function (c) { return c.id; });
+  Object.keys(groups).forEach(function (k) { if (order.indexOf(k) === -1) order.push(k); });
+
+  order.forEach(function (cid) {
+    var idxs = groups[cid];
+    if (!idxs || !idxs.length) return;
+
+    var g = document.createElement('div');
+    g.className = 'grp';
+
+    var head = document.createElement('div');
+    head.className = 'grp-head';
+    var h = document.createElement('h3');
+    h.textContent = catName(cid);
+    var cnt = document.createElement('span');
+    cnt.className = 'c';
+    cnt.textContent = idxs.length + ' 条';
+    head.append(h, cnt);
+    g.appendChild(head);
+
+    idxs.forEach(function (i) { g.appendChild(itemEl(state.links[i], i)); });
+    box.appendChild(g);
+  });
+
+  updateBulk();
+}
+
+function updateBulk() {
+  var n = Object.keys(state.selected).length;
+  $('selCount').textContent = n;
+  $('selAll').checked = n > 0 && n === state.links.length;
+}
+
+/* ---------- 解析 ---------- */
+function parseMail(block) {
+  var out = { tags: [] };
+  var url = block.match(/https?:\/\/[^\s<>"'）)，,]+/);
+  if (url) out.url = url[0];
+
+  var t = block.match(/(?:标题|主题|title)[:：]\s*(.+)/i);
+  if (t) out.title = t[1].trim().replace(/^\[链接\]\s*/, '').replace(/^#+\s*/, '');
+
+  var d = block.match(/(?:简介|说明|描述|description)[:：]\s*(.+)/i);
+  if (d) out.desc = d[1].trim();
+
+  var g = block.match(/(?:标签|tags?)[:：]\s*(.+)/i);
+  if (g) {
+    out.tags = g[1].split(/[,，、\s]+/).map(function (s) { return s.trim().replace(/^#/, ''); }).filter(Boolean);
+  }
+  return out;
+}
+
+function splitBlocks(text) {
+  var parts = text.split(/\n\s*[-=*_]{3,}\s*\n/);
+  var out = [];
+  parts.forEach(function (p) {
+    var sub = p.split(/(?=链接地址[:：])/);
+    sub.forEach(function (s) { if (s.trim()) out.push(s.trim()); });
+  });
+  return out;
 }
 
 function parseIssue(body) {
@@ -324,46 +491,170 @@ function parseIssue(body) {
   return out;
 }
 
-async function importIssues() {
-  var c = cfg();
-  if (!c.token) { toast('先填 Token', true); return; }
-  if (!c.owner || !c.repo) { toast('仓库填 owner/repo', true); return; }
-
-  var btn = $('importIssues');
-  btn.disabled = true;
-  btn.textContent = '读取中…';
-  try {
-    var res = await fetch(api('/issues?state=open&per_page=50&sort=created&direction=desc'), {headers: headers(c)});
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    var arr = await res.json();
-    var added = 0;
-    arr.filter(function (x) { return !x.pull_request; }).reverse().forEach(function (iss) {
-      var p = parseIssue(iss.body);
-      if (!p.url) return;
-      var dup = state.links.some(function (l) { return (l.url || '') === p.url; });
-      if (dup) return;
-      var title = String(iss.title || '').replace(/^\s*\[链接\]\s*/, '').trim() || p.url;
-      state.links.unshift({
-        title: title,
-        url: p.url,
-        desc: p.desc || '',
-        tags: p.tags || [],
-        category: state.categories[0] ? state.categories[0].id : 'misc',
-        added: new Date().toISOString().slice(0, 10)
-      });
-      added++;
-    });
-    renderList();
-    toast(added ? '已导入 ' + added + ' 条，确认分类后发布' : '没有新的可导入内容');
-  } catch (e) {
-    toast('导入失败：' + e.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '从 Issue 导入';
-  }
+function addLink(o) {
+  if (!o || !o.url) return false;
+  var dup = state.links.some(function (l) { return (l.url || '') === o.url; });
+  if (dup) return false;
+  state.links.unshift({
+    title: o.title || o.url,
+    url: o.url,
+    desc: o.desc || '',
+    tags: o.tags || [],
+    category: o.category || (state.categories[0] ? state.categories[0].id : 'misc'),
+    added: new Date().toISOString().slice(0, 10)
+  });
+  return true;
 }
 
-/* ---------- 读取线上 ---------- */
+/* ---------- 批量 ---------- */
+$('selAll').onchange = function () {
+  var on = $('selAll').checked;
+  state.selected = {};
+  if (on) state.links.forEach(function (_, i) { state.selected[i] = true; });
+  renderList();
+};
+
+$('bulkApply').onclick = function () {
+  var ids = Object.keys(state.selected);
+  if (!ids.length) { toast('先选择条目', true); return; }
+  var cid = $('bulkCat').value;
+  ids.forEach(function (k) { state.links[+k].category = cid; });
+  state.selected = {};
+  renderList();
+  toast('已更新 ' + ids.length + ' 条');
+};
+
+$('bulkDel').onclick = function () {
+  var ids = Object.keys(state.selected).map(Number).sort(function (a, b) { return b - a; });
+  if (!ids.length) { toast('先选择条目', true); return; }
+  if (!confirm('删除选中的 ' + ids.length + ' 条？需点「发布到 GitHub」才真正生效。')) return;
+  ids.forEach(function (i) { state.links.splice(i, 1); });
+  state.selected = {};
+  renderList();
+  toast('已删除 ' + ids.length + ' 条');
+};
+
+/* ---------- 粘贴导入 ---------- */
+$('parseBtn').onclick = function () {
+  var text = $('pasteBox').value.trim();
+  if (!text) { toast('先粘贴内容', true); return; }
+  var blocks = splitBlocks(text);
+  var ok = 0, dup = 0, bad = 0;
+  blocks.forEach(function (b) {
+    var o = parseMail(b);
+    if (!o.url) { bad++; return; }
+    if (addLink(o)) ok++; else dup++;
+  });
+  $('pasteBox').value = '';
+  renderList();
+  var msg = '加入 ' + ok + ' 条';
+  if (dup) msg += ' · 重复 ' + dup;
+  if (bad) msg += ' · 无法解析 ' + bad;
+  toast(msg);
+};
+
+/* ---------- Issue 弹窗 ---------- */
+$('openIssues').onclick = async function () {
+  var c = cfg();
+  if (!c.token) { toast('先填 Token', true); return; }
+  setStatus('读取 Issue…');
+  try {
+    var res = await fetch(api('/issues?state=open&per_page=50&sort=created&direction=desc'), {headers: headers(c)});
+    if (!res.ok) throw new Error('HTTP ' + res.status + (res.status === 403 ? ' 缺 Issues 权限' : ''));
+    var arr = await res.json();
+    state.issues = arr.filter(function (x) { return !x.pull_request; });
+
+    var box = $('issueList');
+    box.innerHTML = '';
+    if (!state.issues.length) {
+      box.innerHTML = '<p class="empty">没有待处理的 Issue。</p>';
+    }
+    state.issues.forEach(function (iss) {
+      var p = parseIssue(iss.body);
+      var row = document.createElement('label');
+      row.className = 'iss-row';
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.value = iss.number;
+      cb.checked = !!p.url;
+      cb.onchange = syncImportCount;
+
+      var m = document.createElement('div');
+      m.className = 'm';
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = String(iss.title || '').replace(/^\s*\[链接\]\s*/, '') || '(无标题)';
+      var u = document.createElement('span');
+      u.className = 'u';
+      u.textContent = p.url ? p.url : '未解析到链接';
+      m.append(t, u);
+
+      row.append(cb, m);
+      box.appendChild(row);
+    });
+
+    $('modal').hidden = false;
+    syncImportCount();
+    setStatus('已连接');
+  } catch (e) {
+    setStatus('读取失败', 'err');
+    toast(e.message || '读取失败', true);
+  }
+};
+
+function syncImportCount() {
+  var all = $('issueList').querySelectorAll('input[type=checkbox]');
+  var n = 0;
+  all.forEach(function (c) { if (c.checked) n++; });
+  $('issImport').textContent = '导入选中 (' + n + ')';
+  $('issImport').disabled = n === 0;
+  $('issAll').checked = n > 0 && n === all.length;
+}
+
+$('issAll').onchange = function () {
+  var on = $('issAll').checked;
+  $('issueList').querySelectorAll('input[type=checkbox]').forEach(function (c) { c.checked = on; });
+  syncImportCount();
+};
+
+$('modalClose').onclick = function () { $('modal').hidden = true; };
+$('modal').addEventListener('click', function (e) {
+  if (e.target === $('modal')) $('modal').hidden = true;
+});
+
+$('issImport').onclick = function () {
+  var nums = [];
+  $('issueList').querySelectorAll('input[type=checkbox]').forEach(function (c) {
+    if (c.checked) nums.push(Number(c.value));
+  });
+  var ok = 0, dup = 0;
+  nums.forEach(function (n) {
+    var iss = state.issues.filter(function (x) { return x.number === n; })[0];
+    if (!iss) return;
+    var p = parseIssue(iss.body);
+    p.title = String(iss.title || '').replace(/^\s*\[链接\]\s*/, '').trim();
+    if (addLink(p)) ok++; else dup++;
+  });
+  $('modal').hidden = true;
+  renderList();
+  toast('导入 ' + ok + ' 条' + (dup ? ' · 重复 ' + dup : ''));
+};
+
+/* ---------- 分类 ---------- */
+function parseCats() {
+  var raw = ($('c-cats').value || '').trim();
+  if (!raw) return state.categories.slice();
+  return raw.split(/[,，]/).map(function (s) {
+    s = s.trim();
+    if (!s) return null;
+    var i = s.indexOf(':');
+    if (i < 0) return { id: s, name: s };
+    return { id: s.slice(0, i).trim(), name: s.slice(i + 1).trim() };
+  }).filter(Boolean);
+}
+
+/* ---------- 网络 ---------- */
 async function loadRemote(silent) {
   var c = cfg();
   if (!c.token) { setStatus('缺少 Token', 'err'); if (!silent) toast('先填 Token', true); return; }
@@ -372,9 +663,7 @@ async function loadRemote(silent) {
   try {
     var res = await fetch(api('/contents/data/links.json') + '?ref=' + encodeURIComponent(c.branch), {headers: headers(c)});
     if (res.status === 404) {
-      state.sha = null;
-      state.links = [];
-      renderList();
+      state.sha = null; state.links = []; renderList();
       setStatus('已连接 · 尚无 links.json', 'ok');
       return;
     }
@@ -386,9 +675,11 @@ async function loadRemote(silent) {
     if (Array.isArray(data.categories) && data.categories.length) {
       state.categories = data.categories;
       $('c-cats').value = data.categories.map(function (c) { return c.id + ':' + c.name; }).join(', ');
+      renderCatOptions();
     }
+    state.selected = {};
     renderList();
-    setStatus('已连接 · 已同步线上内容', 'ok');
+    setStatus('已连接 · 已同步', 'ok');
     if (!silent) toast('已读取');
   } catch (e) {
     setStatus('连接失败', 'err');
@@ -396,21 +687,19 @@ async function loadRemote(silent) {
   }
 }
 
-/* ---------- 发布 ---------- */
 async function commit() {
   var c = cfg();
   if (!c.token) { toast('先填 Token', true); return; }
   if (!c.owner || !c.repo) { toast('仓库填 owner/repo', true); return; }
   if (!state.links.length) { toast('没有内容可发布', true); return; }
 
-  var payload = {
-    updated: new Date().toISOString().slice(0, 10),
-    categories: parseCats(),
-    links: state.links
-  };
   var body = {
     message: $('msg').value.trim() || 'links: update',
-    content: b64encode(JSON.stringify(payload, null, 2) + '\n'),
+    content: b64encode(JSON.stringify({
+      updated: new Date().toISOString().slice(0, 10),
+      categories: parseCats(),
+      links: state.links
+    }, null, 2) + '\n'),
     branch: c.branch
   };
   if (state.sha) body.sha = state.sha;
@@ -446,14 +735,10 @@ async function commit() {
   $('token').value = t || '';
   $('c-repo').value = localStorage.getItem(LS_REPO) || 'malkuth114514/malkuth114514.github.io';
   $('c-branch').value = localStorage.getItem(LS_BRANCH) || 'main';
-
-  state.categories = [
-    { id: 'tool', name: '工具' },
-    { id: 'read', name: '阅读' },
-    { id: 'site', name: '站点' },
-    { id: 'misc', name: '其他' }
-  ];
   $('c-cats').value = 'tool:工具, read:阅读, site:站点, misc:其他';
+
+  renderCatOptions();
+  renderList();
 
   $('saveToken').onclick = function () {
     localStorage.setItem(LS_TOKEN, $('token').value.trim());
@@ -473,35 +758,7 @@ async function commit() {
     loadRemote(false);
   };
   $('commit').onclick = commit;
-  $('importIssues').onclick = importIssues;
-  $('add').onclick = function () {
-    state.links.unshift({
-      title: '', url: '', desc: '', tags: [],
-      added: new Date().toISOString().slice(0, 10)
-    });
-    renderList();
-    var items = $('list').querySelectorAll('.item');
-    if (items[0]) items[0].querySelector('input').focus();
-  };
 
-  function loadLocal() {
-    return fetch('repo/data/links.json?t=' + Date.now(), {cache: 'no-store'})
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d && Array.isArray(d.links) && !state.links.length) {
-          state.links = d.links.slice();
-          if (Array.isArray(d.categories) && d.categories.length) {
-            state.categories = d.categories;
-            $('c-cats').value = d.categories.map(function (c) { return c.id + ':' + c.name; }).join(', ');
-          }
-          renderList();
-        }
-      })
-      .catch(function () { renderList(); });
-  }
-
-  renderList();
-  loadLocal();
   if (t) loadRemote(true);
 })();
 </script>
