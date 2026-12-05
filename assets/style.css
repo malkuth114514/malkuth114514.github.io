@@ -293,6 +293,9 @@ textarea.code{font-family:var(--mono);font-size:12.5px}
 .notice b{color:var(--fg);font-weight:500}
 .notice .ico{color:var(--acid);flex:0 0 auto;font-family:var(--mono);font-size:12px;padding-top:1px}
 
+/* 置顶标记 */
+.pin{color:var(--acid);font-size:11px;margin-right:6px;vertical-align:1px}
+
 /* 分组标题 */
 .cat-head{display:flex;align-items:baseline;gap:10px;padding:28px 0 8px}
 .cat-head h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--fg)}

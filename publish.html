@@ -50,7 +50,8 @@
   .grp-head .c{font-size:10px;color:var(--dim-2);letter-spacing:.08em}
 
   .item{background:var(--bg);border-bottom:1px solid var(--line)}
-  .item-line{display:grid;grid-template-columns:auto 34px 1fr auto;gap:10px;align-items:center;padding:10px 12px}
+  .item-line{display:grid;grid-template-columns:auto 34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px}
+  .item.is-pinned{border-left:2px solid var(--acid)}
   .item-line input[type=checkbox]{accent-color:var(--acid);width:13px;height:13px;margin:0}
   .item-line .idx{font-size:10.5px;color:var(--dim-2);letter-spacing:.08em}
   .item-line .ttl{font-size:13px;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -130,6 +131,7 @@
       <div class="bulk">
         <label><input type="checkbox" id="selAll"> 全选</label>
         <span>已选 <span class="n" id="selCount">0</span></span>
+        <button class="btn sm" id="addBtn" type="button">+ 新增</button>
         <span class="sp"></span>
         <select id="bulkCat"></select>
         <button class="btn sm ghost" id="bulkApply" type="button">设为该分类</button>
@@ -265,7 +267,7 @@ var state = { sha: null, links: [], categories: DEFAULT_CATS.slice(), selected: 
   };
 })();
 
-/* 防止把 token 粘到仓库框 */
+/* 防止把 token / 网址粘到错误的框里 */
 function fixTokenSlot() {
   var repoVal = ($('c-repo').value || '').trim();
   if (/^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(repoVal)) {
@@ -274,10 +276,17 @@ function fixTokenSlot() {
     toast('Token 被填进了仓库框，已自动纠正');
     return;
   }
-  if (repoVal && repoVal.indexOf('/') === -1) {
+  if (/^https?:/i.test(repoVal) || (repoVal && repoVal.indexOf('/') === -1)) {
     $('c-repo').value = 'malkuth114514/malkuth114514.github.io';
     toast('仓库格式应为 owner/repo，已填回默认');
   }
+
+  var br = ($('c-branch').value || '').trim();
+  if (br !== 'main' && !/^[A-Za-z0-9._-]+$/.test(br)) {
+    $('c-branch').value = 'main';
+    toast('分支应填 main，已重置');
+  }
+  if (!br) $('c-branch').value = 'main';
 }
 
 function toast(t, err) {
@@ -308,10 +317,13 @@ function b64decode(s) {
 
 function cfg() {
   var parts = ($('c-repo').value || '').trim().split('/');
+  var br = ($('c-branch').value || '').trim();
+  /* 分支只允许字母数字与 . _ - ，其他（网址、空格等）一律回落到 main */
+  if (!/^[A-Za-z0-9._-]+$/.test(br)) br = 'main';
   return {
     owner: parts[0] || '',
     repo: parts[1] || '',
-    branch: ($('c-branch').value || 'main').trim(),
+    branch: br,
     token: ($('token').value || '').replace(/\s+/g, '')
   };
 }
@@ -379,7 +391,19 @@ function itemEl(it, i) {
   btn.type = 'button';
   btn.textContent = '编辑';
 
-  line.append(cb, idx, ttl, btn);
+  var pinBtn = document.createElement('button');
+  pinBtn.className = 'x';
+  pinBtn.type = 'button';
+  pinBtn.title = '置顶';
+  pinBtn.textContent = it.pinned ? '★' : '☆';
+  pinBtn.onclick = function () {
+    state.links[i].pinned = !state.links[i].pinned;
+    renderList();
+  };
+
+  if (it.pinned) wrap.className = 'item is-pinned';
+
+  line.append(cb, idx, ttl, pinBtn, btn);
 
   var body = document.createElement('div');
   body.className = 'item-body';
@@ -961,6 +985,23 @@ async function commit() {
     loadRemote(false);
   };
   $('commit').onclick = commit;
+
+  $('addBtn').onclick = function () {
+    state.links.unshift({
+      title: '', url: '', desc: '', tags: [],
+      category: state.categories[0] ? state.categories[0].id : 'misc',
+      added: new Date().toISOString().slice(0, 10),
+      pinned: false
+    });
+    renderList();
+    var first = $('list').querySelector('.item');
+    if (first) {
+      var btns = first.querySelectorAll('.x');
+      if (btns.length) btns[btns.length - 1].click();
+      first.scrollIntoView({block: 'center', behavior: 'smooth'});
+    }
+    toast('已新增，填写后记得发布');
+  };
 
   $('eyeBtn').onclick = function () {
     var t = $('token');

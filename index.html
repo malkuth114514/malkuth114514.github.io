@@ -180,7 +180,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       if (!q) return true;
       return norm([it.title, it.desc, it.url, (it.tags || []).join(' ')].join(' ')).indexOf(q) !== -1;
     });
-    out.sort(function (a, b) { return String(b.added || '').localeCompare(String(a.added || '')); });
+    out.sort(function (a, b) {
+      var pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+      if (pb !== pa) return pb - pa;
+      return String(b.added || '').localeCompare(String(a.added || ''));
+    });
     return out;
   }
 
@@ -215,6 +219,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
     var mid = el('div');
     var h3 = el('h3', null, item.title || hostOf(item.url) || '未命名');
+    if (item.pinned) {
+      var pin = el('span', 'pin', '★');
+      h3.insertBefore(pin, h3.firstChild);
+    }
     h3.appendChild(el('span', 'arrow', ' ↗'));
     mid.appendChild(h3);
     if (item.desc) mid.appendChild(el('p', null, item.desc));
@@ -296,9 +304,21 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     }
 
     if (view.cat === 'all' && !view.q.trim()) {
-      /* 全部视图：按分类分组 */
+      /* 全部视图：置顶优先，再按分类分组 */
+      var n = start;
+
+      var pinned = pageItems.filter(function (x) { return x.pinned; });
+      if (pinned.length) {
+        var ph = el('div', 'cat-head');
+        ph.appendChild(el('h3', null, '置顶'));
+        ph.appendChild(el('span', 'n', pinned.length + ' 条'));
+        box.appendChild(ph);
+        pinned.forEach(function (it) { n++; box.appendChild(linkRow(it, n)); });
+      }
+
       var groups = {};
       pageItems.forEach(function (it) {
+        if (it.pinned) return;
         var c = it.category || 'misc';
         if (!groups[c]) groups[c] = [];
         groups[c].push(it);
@@ -306,7 +326,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       var order = DATA.categories.map(function (c) { return c.id; });
       Object.keys(groups).forEach(function (k) { if (order.indexOf(k) === -1) order.push(k); });
 
-      var n = start;
       order.forEach(function (cid) {
         var items = groups[cid];
         if (!items || !items.length) return;
