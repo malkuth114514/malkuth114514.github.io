@@ -75,6 +75,11 @@
     </p>
   </div>
 
+  <div class="notice" id="notice" hidden>
+    <span class="ico">!</span>
+    <span><b>管理员当前无法及时处理提交</b>，您的申请可能不会很快通过。如有急用，请稍后再提交。</span>
+  </div>
+
   <div class="ways">
     <div class="way recommend">
       <div class="k">Way 01 · 推荐</div>
@@ -204,6 +209,16 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   btn.onclick = function () {
     apply(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
   };
+})();
+
+/* 受理状态：管理页开启「暂停受理」时给出延迟提示 */
+(function () {
+  fetch('data/links.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.paused) document.getElementById('notice').hidden = false;
+    })
+    .catch(function () {});
 })();
 
 /* 邮箱与模板复制 */

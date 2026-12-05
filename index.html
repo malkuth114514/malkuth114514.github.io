@@ -72,11 +72,6 @@
         <span class="count" id="count">—</span>
       </div>
 
-      <div class="notice" id="notice" hidden>
-        <span class="ico">!</span>
-        <span><b>管理员当前无法及时处理提交</b>，您的申请可能不会很快通过。如有急用，请稍后再提交。</span>
-      </div>
-
       <div class="searchbar">
         <div class="search">
           <span class="prompt">&gt;</span>
@@ -374,7 +369,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     .then(function (d) {
       DATA.links = Array.isArray(d.links) ? d.links : [];
       DATA.categories = Array.isArray(d.categories) ? d.categories : [];
-      if (d.paused) document.getElementById('notice').hidden = false;
       renderAll();
 
       document.getElementById('s-count').textContent = DATA.links.length + ' 条';
