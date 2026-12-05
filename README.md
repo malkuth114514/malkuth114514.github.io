@@ -25,16 +25,16 @@ tools/password.html            密码生成（crypto 随机源）
 ## 链接投稿流程
 
 1. 访客点首页「提交链接」，跳到 `issues/new?template=link.yml`，填写后提交
-2. 站长打开 `/manage.html`，填入 token，左侧「待审核」会列出 open issues
-3. 点「采纳」把链接并入列表 → 点「提交到 GitHub」写入 `data/links.json`
-4. 提交成功后，被采纳的 issue 自动关闭，Pages 约 1 分钟后更新
+2. 站长打开 `/manage.html`，在「已发布」容器里新增或编辑条目（右上角有「投稿 Issues」入口可对照）
+3. 点「发布到 GitHub」写入 `data/links.json`
+4. Pages 约 1 分钟后更新
 
 ## 管理页
 
 访问 `/manage.html`，需要 GitHub fine-grained token：
 
 - 仓库：`malkuth114514/malkuth114514.github.io`
-- 权限：`Contents: Read and write` + `Issues: Read and write`
+- 权限：`Contents: Read and write`
 
 Token 只存本机 `localStorage`，可用「忘记」清除。管理页有 `noindex`，尚未从任何页面链接过去。
 
