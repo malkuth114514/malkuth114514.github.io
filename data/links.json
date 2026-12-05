@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-05",
-  "paused": false,
+  "paused": true,
   "categories": [
     {
       "id": "tool",
@@ -21,6 +21,16 @@
   ],
   "links": [
     {
+      "title": "哔哩哔哩",
+      "url": "https://www.bilibili.com",
+      "desc": "看一些大片",
+      "tags": [
+        "视频"
+      ],
+      "category": "site",
+      "added": "2026-12-05"
+    },
+    {
       "title": "一个小站 — 链接",
       "url": "https://malkuth.xn--0iv.gay/",
       "desc": "本站首页，汇总经审核的公开链接。",
@@ -28,7 +38,8 @@
         "site"
       ],
       "category": "site",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "pinned": true
     }
   ]
 }
