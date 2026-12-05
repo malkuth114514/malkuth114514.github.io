@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%2312d18a'/></svg>">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script>
   (function () {
     var t = null;
@@ -196,7 +196,10 @@
     </div>
     <div class="modal-body" id="issueList"></div>
     <div class="modal-foot">
-      <label><input type="checkbox" id="issAll"> 全选</label>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <label><input type="checkbox" id="issAll"> 全选</label>
+        <span style="color:var(--dim-2);font-size:11px">未选中的 Issue 将被关闭</span>
+      </div>
       <button class="btn solid sm" id="issImport" disabled>导入选中 (0)</button>
     </div>
   </div>
@@ -623,11 +626,23 @@ $('modal').addEventListener('click', function (e) {
   if (e.target === $('modal')) $('modal').hidden = true;
 });
 
-$('issImport').onclick = function () {
+async function closeIssue(num) {
+  var c = cfg();
+  try {
+    await fetch(api('/issues/' + num), {
+      method: 'PATCH',
+      headers: Object.assign({'Content-Type': 'application/json'}, headers(c)),
+      body: JSON.stringify({ state: 'closed', state_reason: 'not_planned' })
+    });
+  } catch (e) { /* 单条失败忽略 */ }
+}
+
+$('issImport').onclick = async function () {
   var nums = [];
   $('issueList').querySelectorAll('input[type=checkbox]').forEach(function (c) {
     if (c.checked) nums.push(Number(c.value));
   });
+
   var ok = 0, dup = 0;
   nums.forEach(function (n) {
     var iss = state.issues.filter(function (x) { return x.number === n; })[0];
@@ -636,9 +651,25 @@ $('issImport').onclick = function () {
     p.title = String(iss.title || '').replace(/^\s*\[链接\]\s*/, '').trim();
     if (addLink(p)) ok++; else dup++;
   });
+
+  /* 未选中的一律关闭，避免堆积 */
+  var rejects = state.issues.map(function (x) { return x.number; }).filter(function (n) {
+    return nums.indexOf(n) === -1;
+  });
+
+  var btn = $('issImport');
+  btn.disabled = true;
+  btn.textContent = '处理中…';
+  for (var i = 0; i < rejects.length; i++) await closeIssue(rejects[i]);
+
   $('modal').hidden = true;
+  btn.textContent = '导入选中 (0)';
   renderList();
-  toast('导入 ' + ok + ' 条' + (dup ? ' · 重复 ' + dup : ''));
+
+  var msg = '导入 ' + ok + ' 条';
+  if (dup) msg += ' · 重复 ' + dup;
+  if (rejects.length) msg += ' · 关闭 ' + rejects.length + ' 条';
+  toast(msg);
 };
 
 /* ---------- 分类 ---------- */
