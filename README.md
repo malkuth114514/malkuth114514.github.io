@@ -11,14 +11,9 @@ kiii 的链接索引站 · 纯静态、零依赖、零构建，手写 HTML/CSS/J
 
 ```
 index.html                     链接索引首页，数据从 data/links.json 渲染
-manage.html                    独立管理页（审核 Issue / 编辑链接 / 提交），noindex
+manage.html                    独立管理页（编辑 / 发布），noindex
 assets/style.css               共享样式（工业风：等宽字体 + 细网格 + 酸性绿）
 data/links.json                链接数据
-tools/index.html               工具列表
-tools/json.html                JSON 格式化 / 压缩 / 校验
-tools/base64.html              Base64 编解码（UTF-8 / URL-safe）
-tools/timestamp.html           时间戳转换
-tools/password.html            密码生成（crypto 随机源）
 .github/ISSUE_TEMPLATE/link.yml  访客投稿表单
 ```
 
