@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-05",
-  "paused": true,
+  "paused": false,
   "categories": [
     {
       "id": "tool",
@@ -20,6 +20,18 @@
     }
   ],
   "links": [
+    {
+      "title": "基沃托斯古书馆",
+      "url": "https://kivo.wiki",
+      "desc": "blue archive的维基网站",
+      "tags": [
+        "攻略",
+        "素材"
+      ],
+      "category": "site",
+      "added": "2026-12-05",
+      "pinned": false
+    },
     {
       "title": "哔哩哔哩",
       "url": "https://www.bilibili.com",
