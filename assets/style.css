@@ -282,16 +282,23 @@ textarea.code{font-family:var(--mono);font-size:12.5px}
 .tab .n{color:var(--dim-2);margin-left:7px;font-size:10px;letter-spacing:.04em}
 .tab.on .n{color:var(--acid)}
 
-/* 公告条 */
+/* 公告条：实心红，醒目 */
 .notice{
-  display:flex;align-items:flex-start;gap:10px;
-  border:1px solid var(--line-2);border-left:2px solid var(--acid);
-  background:var(--bg-2);padding:12px 14px;margin-top:20px;
-  font-family:var(--sans);font-size:12.8px;line-height:1.65;color:var(--dim);
+  display:flex;align-items:center;gap:11px;
+  background:var(--acid);color:var(--on-acid);
+  border:1px solid var(--acid);
+  padding:13px 15px;margin-top:20px;
+  font-family:var(--sans);font-size:13px;line-height:1.6;font-weight:500;
+  box-shadow:0 4px 18px -8px rgba(255,75,62,.6);
 }
 .notice[hidden]{display:none}
-.notice b{color:var(--fg);font-weight:500}
-.notice .ico{color:var(--acid);flex:0 0 auto;font-family:var(--mono);font-size:12px;padding-top:1px}
+.notice b{color:inherit;font-weight:700}
+.notice .ico{
+  flex:0 0 auto;display:grid;place-items:center;
+  width:17px;height:17px;border-radius:50%;
+  background:var(--on-acid);color:var(--acid);
+  font-family:var(--mono);font-size:11px;font-weight:700;line-height:1;
+}
 
 /* 置顶标记 */
 .pin{color:var(--acid);font-size:11px;margin-right:6px;vertical-align:1px}
