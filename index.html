@@ -3,32 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kiii — 链接</title>
-<meta name="description" content="kiii 的链接索引：站内页面与工具，以及经审核的第三方链接。">
+<title>一个小站 — 链接索引</title>
+<meta name="description" content="一个小站：经审核的公开链接索引，按分类整理，支持搜索。">
 <meta name="author" content="kiii">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://malkuth.xn--0iv.gay/">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="kiii">
-<meta property="og:title" content="kiii — 链接">
-<meta property="og:description" content="站内页面与工具，以及经审核的第三方链接。">
+<meta property="og:site_name" content="一个小站">
+<meta property="og:title" content="一个小站 — 链接索引">
+<meta property="og:description" content="经审核的公开链接索引，按分类整理，支持搜索。">
 <meta property="og:url" content="https://malkuth.xn--0iv.gay/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
+
+<script>
+  /* 主题：优先本地记忆，其次跟随系统，避免闪白 */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('kiii.theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body id="top">
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="/"><span class="mark"></span>kiii</a>
+    <a class="brand" href="/"><span class="mark"></span>一个小站</a>
     <nav class="nav">
       <a href="#links">链接</a>
       <a href="#submit">提交</a>
       <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
     </nav>
   </div>
 </header>
@@ -39,10 +50,10 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Link index / 2026</div>
-        <h1 class="display">links<em>.</em></h1>
+        <h1 class="display">一个小站<em>。</em></h1>
         <p class="hero-lede">
-          收录本站编写的页面与工具，以及经审核的第三方链接。<br>
-          所有条目均为可公开访问的 http/https 地址。
+          收录经审核的公开链接，按分类整理。<br>
+          所有条目均可直接访问，无需登录。
         </p>
         <div class="repo-links" style="margin-top:28px">
           <a class="btn solid" href="https://github.com/malkuth114514/malkuth114514.github.io/issues/new?template=link.yml"
@@ -64,16 +75,21 @@
         <h2>链接</h2>
         <span class="count" id="count">—</span>
       </div>
-      <div class="filters">
+
+      <div class="searchbar">
         <div class="search">
-          <span class="ico">/</span>
-          <input id="q" type="search" placeholder="搜索标题、描述、标签或域名" autocomplete="off" spellcheck="false">
+          <span class="prompt">&gt;</span>
+          <input id="q" type="search" placeholder="搜索标题、简介、标签或域名" autocomplete="off" spellcheck="false">
+          <span class="hint-key">/</span>
         </div>
-        <div class="chips" id="chips"></div>
       </div>
+      <div class="tabs" id="tabs"></div>
+
       <div id="list">
         <noscript><p class="muted" style="padding:22px 0">需要启用 JavaScript 才能加载链接列表。</p></noscript>
       </div>
+
+      <div class="pager" id="pager"></div>
     </div>
   </section>
 
@@ -131,8 +147,9 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span>© <span id="yr">2026</span> kiii · hand-written html</span>
+    <span>© <span id="yr">2026</span> 一个小站 · hand-written html</span>
     <span style="display:flex;gap:18px">
+      <a href="publish.html">Publish</a>
       <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">Source</a>
       <a href="#top">Top ↑</a>
     </span>
@@ -140,6 +157,7 @@
 </footer>
 
 <style>
+h1.display{font-size:clamp(34px,7vw,62px);letter-spacing:-.035em;line-height:1.05}
 .steps{margin:0;padding-left:20px;font-family:var(--sans);font-size:14px;line-height:1.9;color:var(--dim)}
 .steps li{padding-left:4px;margin-bottom:6px}
 .steps li::marker{color:var(--acid);font-family:var(--mono);font-size:12px}
@@ -155,48 +173,42 @@
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
+/* ---------- 主题 ---------- */
 (function () {
+  var btn = document.getElementById('themeBtn');
+  function apply(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    btn.textContent = t === 'light' ? '◑' : '◐';
+    try { localStorage.setItem('kiii.theme', t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f3f2ee' : '#0a0a0b');
+  }
+  var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  btn.textContent = cur === 'light' ? '◑' : '◐';
+
+  btn.onclick = function () {
+    var now = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(now);
+  };
+  apply(cur);
+})();
+
+/* ---------- 列表 ---------- */
+(function () {
+  var PAGE_SIZE = 50;
+
+  var DATA = { links: [], categories: [] };
+  var view = { q: '', cat: 'all', page: 1 };
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
-
   function hostOf(u) {
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
-
-  function renderLink(item, i) {
-    var a = el('a', 'row');
-    a.href = item.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-
-    a.appendChild(el('div', 'idx', String(i + 1).padStart(3, '0')));
-
-    var mid = el('div');
-    var h3 = el('h3', null, item.title || hostOf(item.url) || '未命名');
-    h3.appendChild(el('span', 'arrow', ' ↗'));
-    mid.appendChild(h3);
-
-    if (item.desc) mid.appendChild(el('p', null, item.desc));
-
-    if (Array.isArray(item.tags) && item.tags.length) {
-      var tg = el('div', 'tags');
-      item.tags.forEach(function (t) { tg.appendChild(el('span', 'tag', t)); });
-      mid.appendChild(tg);
-    }
-
-    var kind = el('div', 'kind', hostOf(item.url));
-    a.append(mid, kind);
-    return a;
-  }
-
-  /* ---------- 数据与视图 ---------- */
-  var DATA = { links: [], categories: [] };
-  var view = { q: '', cat: 'all' };
-
   function norm(s) { return String(s == null ? '' : s).toLowerCase(); }
 
   function catName(id) {
@@ -212,92 +224,175 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       var c = it.category || 'misc';
       if (view.cat !== 'all' && c !== view.cat) return false;
       if (!q) return true;
-      var hay = norm([it.title, it.desc, it.url, (it.tags || []).join(' ')].join(' '));
-      return hay.indexOf(q) !== -1;
+      return norm([it.title, it.desc, it.url, (it.tags || []).join(' ')].join(' ')).indexOf(q) !== -1;
     });
     out.sort(function (a, b) { return String(b.added || '').localeCompare(String(a.added || '')); });
     return out;
   }
 
-  function chip(label, value, count) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip' + (view.cat === value ? ' on' : '');
-    b.appendChild(document.createTextNode(label));
-    var n = document.createElement('span');
-    n.className = 'n';
-    n.textContent = count;
-    b.appendChild(n);
-    b.onclick = function () { view.cat = value; render(); };
-    return b;
-  }
-
-  function renderChips() {
-    var box = document.getElementById('chips');
+  function renderTabs() {
+    var box = document.getElementById('tabs');
     box.innerHTML = '';
-    box.appendChild(chip('全部', 'all', DATA.links.length));
+
+    function tab(label, value, n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab' + (view.cat === value ? ' on' : '');
+      b.appendChild(document.createTextNode(label));
+      b.appendChild(el('span', 'n', n));
+      b.onclick = function () { view.cat = value; view.page = 1; renderAll(); };
+      return b;
+    }
+
+    box.appendChild(tab('全部', 'all', DATA.links.length));
     DATA.categories.forEach(function (c) {
       var n = DATA.links.filter(function (it) { return (it.category || 'misc') === c.id; }).length;
-      box.appendChild(chip(c.name, c.id, n));
+      box.appendChild(tab(c.name, c.id, n));
     });
   }
 
-  function render() {
+  function linkRow(item, i) {
+    var a = el('a', 'row');
+    a.href = item.url || '#';
+    a.target = '_blank';
+    a.rel = 'noopener';
+
+    a.appendChild(el('div', 'idx', String(i).padStart(3, '0')));
+
+    var mid = el('div');
+    var h3 = el('h3', null, item.title || hostOf(item.url) || '未命名');
+    h3.appendChild(el('span', 'arrow', ' ↗'));
+    mid.appendChild(h3);
+    if (item.desc) mid.appendChild(el('p', null, item.desc));
+
+    if (Array.isArray(item.tags) && item.tags.length) {
+      var tg = el('div', 'tags');
+      item.tags.forEach(function (t) { tg.appendChild(el('span', 'tag', t)); });
+      mid.appendChild(tg);
+    }
+
+    a.append(mid, el('div', 'kind', hostOf(item.url)));
+    return a;
+  }
+
+  function pageNumbers(total, cur) {
+    var out = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    out.push(1);
+    var start = Math.max(2, cur - 1);
+    var end = Math.min(total - 1, cur + 1);
+    if (start > 2) out.push('...');
+    for (var j = start; j <= end; j++) out.push(j);
+    if (end < total - 1) out.push('...');
+    out.push(total);
+    return out;
+  }
+
+  function renderPager(totalItems, totalPages) {
+    var box = document.getElementById('pager');
+    box.innerHTML = '';
+    if (totalPages <= 1) {
+      box.appendChild(el('span', 'info', '共 ' + totalItems + ' 条 · 1 组'));
+      return;
+    }
+
+    function btn(label, page, disabled, on) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pg' + (on ? ' on' : '');
+      b.textContent = label;
+      b.disabled = !!disabled;
+      b.onclick = function () {
+        view.page = page;
+        renderAll();
+        var sec = document.getElementById('links');
+        if (sec) window.scrollTo({top: sec.offsetTop - 60, behavior: 'smooth'});
+      };
+      return b;
+    }
+
+    box.appendChild(btn('‹', view.page - 1, view.page === 1, false));
+    pageNumbers(totalPages, view.page).forEach(function (p) {
+      if (p === '...') { box.appendChild(el('span', 'ellipsis', '···')); return; }
+      box.appendChild(btn(String(p), p, false, p === view.page));
+    });
+    box.appendChild(btn('›', view.page + 1, view.page === totalPages, false));
+    box.appendChild(el('span', 'info', '第 ' + view.page + ' / ' + totalPages + ' 组 · 共 ' + totalItems + ' 条'));
+  }
+
+  function renderList() {
     var list = filtered();
+    var totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    if (view.page > totalPages) view.page = totalPages;
+
+    var start = (view.page - 1) * PAGE_SIZE;
+    var pageItems = list.slice(start, start + PAGE_SIZE);
+
     var box = document.getElementById('list');
     box.innerHTML = '';
     document.getElementById('count').textContent = String(list.length).padStart(3, '0');
 
-    if (!list.length) {
+    if (!pageItems.length) {
       box.appendChild(el('p', 'empty', view.q ? '没有匹配「' + view.q + '」的链接。' : '这个分类下还没有内容。'));
+      renderPager(list.length, 1);
       return;
     }
 
-    var groups = {};
-    list.forEach(function (it) {
-      var c = it.category || 'misc';
-      if (!groups[c]) groups[c] = [];
-      groups[c].push(it);
-    });
-
-    var order = DATA.categories.map(function (c) { return c.id; });
-    Object.keys(groups).forEach(function (k) {
-      if (order.indexOf(k) === -1) order.push(k);
-    });
-
-    var n = 0;
-    order.forEach(function (cid) {
-      var items = groups[cid];
-      if (!items || !items.length) return;
-
-      var head = el('div', 'cat-head');
-      head.appendChild(el('h3', null, catName(cid)));
-      head.appendChild(el('span', 'n', items.length + ' 条'));
-      box.appendChild(head);
-
-      items.forEach(function (it) {
-        n++;
-        box.appendChild(renderLink(it, n));
+    if (view.cat === 'all' && !view.q.trim()) {
+      /* 全部视图：按分类分组 */
+      var groups = {};
+      pageItems.forEach(function (it) {
+        var c = it.category || 'misc';
+        if (!groups[c]) groups[c] = [];
+        groups[c].push(it);
       });
-    });
+      var order = DATA.categories.map(function (c) { return c.id; });
+      Object.keys(groups).forEach(function (k) { if (order.indexOf(k) === -1) order.push(k); });
+
+      var n = start;
+      order.forEach(function (cid) {
+        var items = groups[cid];
+        if (!items || !items.length) return;
+        var head = el('div', 'cat-head');
+        head.appendChild(el('h3', null, catName(cid)));
+        head.appendChild(el('span', 'n', items.length + ' 条'));
+        box.appendChild(head);
+        items.forEach(function (it) { n++; box.appendChild(linkRow(it, n)); });
+      });
+    } else {
+      pageItems.forEach(function (it, k) { box.appendChild(linkRow(it, start + k + 1)); });
+    }
+
+    renderPager(list.length, totalPages);
   }
 
-  var searchInput = document.getElementById('q');
-  searchInput.addEventListener('input', function () {
-    view.q = searchInput.value;
-    render();
+  function renderAll() {
+    renderTabs();
+    renderList();
+  }
+
+  var input = document.getElementById('q');
+  input.addEventListener('input', function () {
+    view.q = input.value;
+    view.page = 1;
+    renderAll();
   });
+
   document.addEventListener('keydown', function (e) {
-    var typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     if (e.key === '/' && !typing) {
       e.preventDefault();
-      searchInput.focus();
+      input.focus();
     }
-    if (e.key === 'Escape' && document.activeElement === searchInput) {
-      searchInput.value = '';
+    if (e.key === 'Escape' && document.activeElement === input) {
+      input.value = '';
       view.q = '';
-      render();
-      searchInput.blur();
+      view.page = 1;
+      renderAll();
+      input.blur();
     }
   });
 
@@ -306,8 +401,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     .then(function (d) {
       DATA.links = Array.isArray(d.links) ? d.links : [];
       DATA.categories = Array.isArray(d.categories) ? d.categories : [];
-      renderChips();
-      render();
+      renderAll();
 
       document.getElementById('s-count').textContent = DATA.links.length + ' 条';
       var upd = d.updated || (DATA.links[0] && DATA.links[0].added) || '';

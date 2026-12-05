@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /data/
+Disallow: /publish.html
 
 Sitemap: https://malkuth.xn--0iv.gay/sitemap.xml
