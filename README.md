@@ -2,7 +2,10 @@
 
 kiii 的个人站点 · 纯静态、零依赖、零构建，手写 HTML/CSS/JS。
 
-线上：https://malkuth114514.github.io
+线上：https://malkuth.是.gay （punycode：`malkuth.xn--0iv.gay`）
+
+> 自定义域名由仓库根目录的 `CNAME` 文件声明，值为 punycode 形式。
+> 旧的 `malkuth114514.github.io` 会自动 301 跳转到新域名。
 
 ## 结构
 
