@@ -109,6 +109,7 @@
     <nav class="nav">
       <a href="/" target="_blank">看站点 ↗</a>
       <a href="https://github.com/malkuth114514/malkuth114514.github.io/issues" target="_blank" rel="noopener">投稿 Issues ↗</a>
+      <button class="theme-btn" id="themeBtn" type="button" title="切换深浅色" aria-label="切换深浅色">◐</button>
     </nav>
   </div>
 </header>
@@ -184,6 +185,12 @@
 
           <hr class="rule" style="margin:16px 0">
 
+          <label class="f">受理状态</label>
+          <label class="chk"><input type="checkbox" id="pauseOn"> 暂停受理</label>
+          <p class="hint">开启后首页会提示访客「处理可能延迟」。</p>
+
+          <hr class="rule" style="margin:16px 0">
+
           <label class="f">自动回复</label>
           <label class="chk"><input type="checkbox" id="arOn"> 导入 / 关闭时自动评论</label>
           <input type="text" id="arOk" style="margin-top:7px" placeholder="收录文案">
@@ -237,6 +244,37 @@ var DEFAULT_CATS = [
 ];
 
 var state = { sha: null, links: [], categories: DEFAULT_CATS.slice(), selected: {}, issues: [], blocked: [] };
+
+/* ---------- 主题 ---------- */
+(function () {
+  var btn = document.getElementById('themeBtn');
+  function apply(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    btn.textContent = t === 'light' ? '◑' : '◐';
+    try { localStorage.setItem('kiii.theme', t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f3f2ee' : '#0a0a0b');
+  }
+  apply(document.documentElement.getAttribute('data-theme') || 'dark');
+  btn.onclick = function () {
+    apply(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  };
+})();
+
+/* 防止把 token 粘到仓库框 */
+function fixTokenSlot() {
+  var repoVal = ($('c-repo').value || '').trim();
+  if (/^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(repoVal)) {
+    $('token').value = repoVal;
+    $('c-repo').value = 'malkuth114514/malkuth114514.github.io';
+    toast('Token 被填进了仓库框，已自动纠正');
+    return;
+  }
+  if (repoVal && repoVal.indexOf('/') === -1) {
+    $('c-repo').value = 'malkuth114514/malkuth114514.github.io';
+    toast('仓库格式应为 owner/repo，已填回默认');
+  }
+}
 
 function toast(t, err) {
   var el = $('toast');
@@ -779,7 +817,11 @@ function parseCats() {
 async function loadRemote(silent) {
   var c = cfg();
   if (!c.token) { setStatus('缺少 Token', 'err'); if (!silent) toast('先填 Token', true); return; }
-  if (!c.owner || !c.repo) { setStatus('仓库格式不对', 'err'); return; }
+  if (!c.owner || !c.repo) {
+    setStatus('仓库格式不对', 'err');
+    if (!silent) toast('仓库要写成 owner/repo，例如 malkuth114514/malkuth114514.github.io', true);
+    return;
+  }
   setStatus('读取中…');
   try {
     var res = await fetch(api('/contents/data/links.json') + '?ref=' + encodeURIComponent(c.branch), {headers: headers(c)});
@@ -793,6 +835,7 @@ async function loadRemote(silent) {
     state.sha = j.sha;
     var data = JSON.parse(b64decode(j.content));
     state.links = Array.isArray(data.links) ? data.links : [];
+    $('pauseOn').checked = !!data.paused;
     if (Array.isArray(data.categories) && data.categories.length) {
       state.categories = data.categories;
       $('c-cats').value = data.categories.map(function (c) { return c.id + ':' + c.name; }).join(', ');
@@ -818,6 +861,7 @@ async function commit() {
     message: $('msg').value.trim() || 'links: update',
     content: b64encode(JSON.stringify({
       updated: new Date().toISOString().slice(0, 10),
+      paused: $('pauseOn').checked,
       categories: parseCats(),
       links: state.links
     }, null, 2) + '\n'),
@@ -891,6 +935,7 @@ async function commit() {
   renderList();
 
   $('saveToken').onclick = function () {
+    fixTokenSlot();
     localStorage.setItem(LS_TOKEN, $('token').value.trim());
     localStorage.setItem(LS_REPO, $('c-repo').value.trim());
     localStorage.setItem(LS_BRANCH, $('c-branch').value.trim());
@@ -903,13 +948,14 @@ async function commit() {
     toast('已清除本机 Token');
   };
   $('load').onclick = function () {
+    fixTokenSlot();
     localStorage.setItem(LS_REPO, $('c-repo').value.trim());
     localStorage.setItem(LS_BRANCH, $('c-branch').value.trim());
     loadRemote(false);
   };
   $('commit').onclick = commit;
 
-  if (t) loadRemote(true);
+  if (t) { fixTokenSlot(); loadRemote(true); }
 })();
 </script>
 </body>
