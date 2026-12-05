@@ -1,0 +1,36 @@
+name: 提交一个链接
+description: 推荐一个页面、工具或资源，审核后会出现在首页列表
+title: "[链接] "
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 链接地址
+      description: 完整的 http/https 地址
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 标题
+      description: 列表里显示的短标题
+      placeholder: 比如「一个好用的取色器」
+    validations:
+      required: true
+  - type: textarea
+    id: desc
+    attributes:
+      label: 一句话说明
+      description: 可选，说明它是做什么的
+      placeholder: 三十字以内最好
+    validations:
+      required: false
+  - type: input
+    id: tags
+    attributes:
+      label: 标签
+      description: 可选，逗号分隔
+      placeholder: tool, css
+    validations:
+      required: false

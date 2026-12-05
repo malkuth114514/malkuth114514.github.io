@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理 — kiii links</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hint{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--dim-2);margin:8px 0 0}
+  .hint code{font-family:var(--mono);font-size:11.5px;color:var(--acid);background:var(--bg-3);padding:1px 5px}
+  .hint a{color:var(--acid);text-decoration:underline;text-underline-offset:2px}
+  .statusline{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--dim-2);letter-spacing:.04em}
+  .bulb{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:0 0 auto}
+  .bulb.on{background:var(--acid);box-shadow:0 0 8px rgba(215,255,62,.55)}
+  .bulb.err{background:#ff6b5e}
+  .sticky-side{position:sticky;top:76px}
+  .iss{border:1px solid var(--line);background:var(--bg);padding:13px;margin-bottom:10px}
+  .iss-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .iss-n{font-size:11px;color:var(--dim-2);letter-spacing:.08em}
+  .iss-t{font-size:13.5px;font-weight:600;line-height:1.4}
+  .iss-u{font-size:11.5px;color:var(--acid);word-break:break-all;display:block;margin-bottom:6px}
+  .iss-d{font-family:var(--sans);font-size:12.5px;color:var(--dim);line-height:1.6}
+  .iss-a{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+  .row-actions{display:flex;gap:5px}
+  .icon-btn{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line-2);background:transparent;color:var(--dim);font-size:11px;transition:.15s}
+  .icon-btn:hover{color:var(--fg);border-color:var(--fg)}
+  .icon-btn.danger:hover{color:#ff6b5e;border-color:#ff6b5e}
+  .item{border:1px solid var(--line);padding:12px;margin-bottom:10px;background:var(--bg)}
+  .item .ih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+  .item .ih b{font-size:11px;letter-spacing:.1em;color:var(--dim-2);font-weight:500}
+  .item .fields{display:grid;gap:7px}
+  .item .fields input{font-size:12.5px;padding:7px 9px}
+  .item textarea{min-height:46px;font-size:12.5px;padding:7px 9px}
+  .adopted{opacity:.55}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><span class="mark"></span>kiii / manage</a>
+    <nav class="nav">
+      <a href="./" target="_blank">看站点 ↗</a>
+      <a href="https://github.com/malkuth114514/malkuth114514.github.io/issues" target="_blank" rel="noopener">Issues ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap admin">
+  <div class="eyebrow" style="margin-bottom:16px">Link manager</div>
+  <h1 style="font-size:clamp(24px,4vw,34px);letter-spacing:-.03em">链接管理</h1>
+  <p class="hint" style="max-width:64ch;font-size:13.5px">
+    访客通过 Issue 投稿，这里审核后并入 <code>data/links.json</code>。Token 仅存本机浏览器。
+  </p>
+
+  <div class="a-grid" style="margin-top:24px">
+
+    <div>
+      <div class="a-card">
+        <h2>待审核 · Open issues</h2>
+        <div class="in">
+          <div id="issues"><p class="hint" style="margin:0">连接后加载。</p></div>
+          <button class="btn sm ghost" id="reloadIssues">刷新</button>
+        </div>
+      </div>
+
+      <div class="a-card" style="margin-top:18px">
+        <h2>已发布 · Published</h2>
+        <div class="in">
+          <div id="list"></div>
+          <button class="btn sm" id="add">+ 手动添加一条</button>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="a-card sticky-side">
+        <h2>连接与提交</h2>
+        <div class="in">
+          <div class="statusline" style="margin-bottom:12px">
+            <span class="bulb" id="bulb"></span><span id="status">未连接</span>
+          </div>
+
+          <label class="f">GitHub Token</label>
+          <input type="password" id="token" placeholder="github_pat_… 或 ghp_…" autocomplete="off">
+          <div class="toolbar" style="margin-top:9px">
+            <button class="btn sm" id="saveToken">保存并连接</button>
+            <button class="btn sm ghost" id="forget">忘记</button>
+          </div>
+          <p class="hint">
+            需要 fine-grained token，权限 <code>Contents: RW</code> + <code>Issues: RW</code>。
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">创建 ↗</a>
+          </p>
+
+          <hr class="rule" style="margin:16px 0">
+
+          <label class="f">仓库</label>
+          <input type="text" id="c-repo" placeholder="owner/repo">
+          <label class="f" style="margin-top:9px">分支</label>
+          <input type="text" id="c-branch" placeholder="main">
+          <div class="toolbar" style="margin-top:12px">
+            <button class="btn sm ghost" id="load">读取线上内容</button>
+          </div>
+
+          <hr class="rule" style="margin:16px 0">
+
+          <label class="f">提交说明</label>
+          <input type="text" id="msg" value="links: update">
+          <div class="toolbar" style="margin-top:12px">
+            <button class="btn solid" id="commit" style="flex:1">提交到 GitHub</button>
+          </div>
+          <p class="hint" id="commitHint">采纳的 issue 会在提交成功后自动关闭。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast">已保存</div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var LS_TOKEN = 'kiii.gh.token', LS_REPO = 'kiii.gh.repo', LS_BRANCH = 'kiii.gh.branch';
+
+var state = {
+  sha: null,
+  links: [],
+  issues: [],
+  adopted: {}   /* issue number -> true */
+};
+
+/* ---------- 基础 ---------- */
+function toast(t, err) {
+  var el = $('toast');
+  el.textContent = t;
+  el.style.background = err ? '#ff6b5e' : '';
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+}
+
+function setStatus(text, kind) {
+  $('status').textContent = text;
+  $('bulb').className = 'bulb' + (kind === 'ok' ? ' on' : kind === 'err' ? ' err' : '');
+}
+
+function b64encode(str) {
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64decode(s) {
+  var bin = atob(String(s).replace(/\n/g, '')), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function cfg() {
+  var parts = ($('c-repo').value || '').trim().split('/');
+  return {
+    owner: parts[0] || '',
+    repo: parts[1] || '',
+    branch: ($('c-branch').value || 'main').trim(),
+    token: $('token').value.trim()
+  };
+}
+function api(path) {
+  var c = cfg();
+  return 'https://api.github.com/repos/' + c.owner + '/' + c.repo + path;
+}
+function headers(c) {
+  return {
+    'Authorization': 'Bearer ' + c.token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+}
+
+/* ---------- issue 解析 ---------- */
+function parseIssue(body) {
+  var out = { tags: [] };
+  var chunks = String(body || '').split(/^#{2,3}\s+/m);
+  chunks.forEach(function (chunk) {
+    var nl = chunk.indexOf('\n');
+    if (nl < 0) return;
+    var key = chunk.slice(0, nl).trim().toLowerCase();
+    var val = chunk.slice(nl + 1).trim().replace(/^_No response_$/i, '');
+    if (!val) return;
+    if (/链接|url|地址|link/.test(key)) {
+      var m = val.match(/https?:\/\/[^\s)\]<>"']+/);
+      if (m) out.url = m[0];
+    } else if (/标题|title/.test(key)) {
+      out.title = val.split('\n')[0].trim();
+    } else if (/说明|描述|description/.test(key)) {
+      out.desc = val.replace(/\s*\n+\s*/g, ' ').trim();
+    } else if (/标签|tag/.test(key)) {
+      out.tags = val.split(/[,，]/).map(function (s) { return s.trim().replace(/^#/, ''); }).filter(Boolean);
+    }
+  });
+  if (!out.url) {
+    var any = String(body || '').match(/https?:\/\/[^\s)\]<>"']+/);
+    if (any) out.url = any[0];
+  }
+  return out;
+}
+
+/* ---------- 渲染 issue ---------- */
+function renderIssues() {
+  var box = $('issues');
+  box.innerHTML = '';
+  if (!state.issues.length) {
+    box.innerHTML = '<p class="hint" style="margin:0">没有待审核的 issue。</p>';
+    return;
+  }
+  state.issues.forEach(function (iss) {
+    var p = parseIssue(iss.body);
+    var card = document.createElement('div');
+    card.className = 'iss' + (state.adopted[iss.number] ? ' adopted' : '');
+
+    var h = document.createElement('div');
+    h.className = 'iss-h';
+    var n = document.createElement('span');
+    n.className = 'iss-n';
+    n.textContent = '#' + iss.number;
+    var t = document.createElement('span');
+    t.className = 'iss-t';
+    t.textContent = p.title || iss.title;
+    h.append(n, t);
+    card.appendChild(h);
+
+    if (p.url) {
+      var u = document.createElement('a');
+      u.className = 'iss-u';
+      u.href = p.url;
+      u.target = '_blank';
+      u.rel = 'noopener';
+      u.textContent = p.url;
+      card.appendChild(u);
+    }
+    if (p.desc) {
+      var d = document.createElement('div');
+      d.className = 'iss-d';
+      d.textContent = p.desc;
+      card.appendChild(d);
+    }
+    if (p.tags.length) {
+      var tg = document.createElement('div');
+      tg.className = 'tags';
+      tg.style.marginTop = '8px';
+      p.tags.forEach(function (x) {
+        var s = document.createElement('span');
+        s.className = 'tag';
+        s.textContent = x;
+        tg.appendChild(s);
+      });
+      card.appendChild(tg);
+    }
+
+    var acts = document.createElement('div');
+    acts.className = 'iss-a';
+    var btnAdopt = document.createElement('button');
+    btnAdopt.className = 'btn sm';
+    btnAdopt.textContent = state.adopted[iss.number] ? '已采纳' : '采纳';
+    btnAdopt.disabled = !!state.adopted[iss.number];
+    btnAdopt.onclick = function () {
+      if (!p.url) { toast('这条 issue 里没有链接', true); return; }
+      state.links.unshift({
+        title: p.title || p.url,
+        url: p.url,
+        desc: p.desc || '',
+        tags: p.tags,
+        added: new Date().toISOString().slice(0, 10)
+      });
+      state.adopted[iss.number] = true;
+      renderIssues();
+      renderList();
+      toast('已加入列表，记得提交');
+    };
+    var btnIgnore = document.createElement('button');
+    btnIgnore.className = 'btn sm ghost';
+    btnIgnore.textContent = '忽略';
+    btnIgnore.onclick = function () {
+      closeIssue(iss.number);
+    };
+    var btnOpen = document.createElement('a');
+    btnOpen.className = 'btn sm ghost';
+    btnOpen.textContent = '查看';
+    btnOpen.href = iss.html_url;
+    btnOpen.target = '_blank';
+    btnOpen.rel = 'noopener';
+
+    acts.append(btnAdopt, btnIgnore, btnOpen);
+    card.appendChild(acts);
+    box.appendChild(card);
+  });
+}
+
+/* ---------- 渲染已发布列表 ---------- */
+function renderList() {
+  var box = $('list');
+  box.innerHTML = '';
+  if (!state.links.length) {
+    box.innerHTML = '<p class="hint" style="margin:0 0 12px">还没有链接。</p>';
+  }
+  state.links.forEach(function (it, i) {
+    var wrap = document.createElement('div');
+    wrap.className = 'item';
+
+    var head = document.createElement('div');
+    head.className = 'ih';
+    var lbl = document.createElement('b');
+    lbl.textContent = String(i + 1).padStart(3, '0');
+    var acts = document.createElement('div');
+    acts.className = 'row-actions';
+    acts.innerHTML =
+      '<button class="icon-btn" data-act="up" title="上移">↑</button>' +
+      '<button class="icon-btn" data-act="down" title="下移">↓</button>' +
+      '<button class="icon-btn danger" data-act="del" title="删除">✕</button>';
+    head.append(lbl, acts);
+
+    var f = document.createElement('div');
+    f.className = 'fields';
+
+    function mk(ph, val) {
+      var n = document.createElement('input');
+      n.type = 'text';
+      n.placeholder = ph;
+      n.value = val == null ? '' : val;
+      return n;
+    }
+
+    var title = mk('标题', it.title);
+    var url = mk('链接地址', it.url);
+    var desc = document.createElement('textarea');
+    desc.placeholder = '一句话说明';
+    desc.value = it.desc || '';
+    var tags = mk('标签，逗号分隔', (it.tags || []).join(', '));
+
+    f.append(title, url, desc, tags);
+    wrap.append(head, f);
+
+    title.oninput = function () { state.links[i].title = title.value; };
+    url.oninput = function () { state.links[i].url = url.value; };
+    desc.oninput = function () { state.links[i].desc = desc.value; };
+    tags.oninput = function () {
+      state.links[i].tags = tags.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    };
+
+    acts.onclick = function (e) {
+      var b = e.target.closest('[data-act]');
+      if (!b) return;
+      var act = b.dataset.act;
+      if (act === 'del') state.links.splice(i, 1);
+      if (act === 'up' && i > 0) state.links.splice(i - 1, 0, state.links.splice(i, 1)[0]);
+      if (act === 'down' && i < state.links.length - 1) state.links.splice(i + 1, 0, state.links.splice(i, 1)[0]);
+      renderList();
+    };
+
+    box.appendChild(wrap);
+  });
+}
+
+/* ---------- 网络 ---------- */
+async function loadRemote(silent) {
+  var c = cfg();
+  if (!c.token) { setStatus('缺少 Token', 'err'); if (!silent) toast('先填 Token', true); return; }
+  if (!c.owner || !c.repo) { setStatus('仓库格式不对', 'err'); return; }
+  setStatus('读取中…');
+  try {
+    var res = await fetch(api('/contents/data/links.json') + '?ref=' + encodeURIComponent(c.branch), {headers: headers(c)});
+    if (res.status === 404) {
+      state.sha = null;
+      state.links = [];
+      renderList();
+      setStatus('已连接 · 尚无 links.json', 'ok');
+    } else {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var j = await res.json();
+      state.sha = j.sha;
+      var data = JSON.parse(b64decode(j.content));
+      state.links = Array.isArray(data.links) ? data.links : [];
+      renderList();
+      setStatus('已连接 · 已读取线上内容', 'ok');
+    }
+    await loadIssues();
+    if (!silent) toast('已读取');
+  } catch (e) {
+    setStatus('连接失败', 'err');
+    toast(e.message || '读取失败', true);
+  }
+}
+
+async function loadIssues() {
+  var c = cfg();
+  if (!c.token || !c.owner) return;
+  try {
+    var res = await fetch(api('/issues?state=open&per_page=50&sort=created&direction=desc'), {headers: headers(c)});
+    if (!res.ok) throw new Error('issues HTTP ' + res.status);
+    var arr = await res.json();
+    state.issues = arr.filter(function (x) { return !x.pull_request; });
+    renderIssues();
+  } catch (e) {
+    $('issues').innerHTML = '<p class="hint" style="margin:0">读取 issue 失败：' + e.message + '</p>';
+  }
+}
+
+async function closeIssue(num) {
+  var c = cfg();
+  if (!c.token) { toast('先填 Token', true); return; }
+  try {
+    var res = await fetch(api('/issues/' + num), {
+      method: 'PATCH',
+      headers: Object.assign({'Content-Type': 'application/json'}, headers(c)),
+      body: JSON.stringify({state: 'closed', state_reason: 'completed'})
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    state.issues = state.issues.filter(function (x) { return x.number !== num; });
+    delete state.adopted[num];
+    renderIssues();
+    toast('已关闭 #' + num);
+  } catch (e) {
+    toast('关闭失败：' + e.message, true);
+  }
+}
+
+async function commit() {
+  var c = cfg();
+  if (!c.token) { toast('先填 Token', true); return; }
+  if (!c.owner || !c.repo) { toast('仓库填 owner/repo', true); return; }
+
+  var payload = {
+    updated: new Date().toISOString().slice(0, 10),
+    links: state.links
+  };
+  var body = {
+    message: $('msg').value.trim() || 'links: update',
+    content: b64encode(JSON.stringify(payload, null, 2) + '\n'),
+    branch: c.branch
+  };
+  if (state.sha) body.sha = state.sha;
+
+  $('commit').disabled = true;
+  $('commit').textContent = '提交中…';
+  try {
+    var res = await fetch(api('/contents/data/links.json'), {
+      method: 'PUT',
+      headers: Object.assign({'Content-Type': 'application/json'}, headers(c)),
+      body: JSON.stringify(body)
+    });
+    var j = await res.json();
+    if (!res.ok) throw new Error(j.message || ('HTTP ' + res.status));
+    state.sha = j.content && j.content.sha ? j.content.sha : state.sha;
+
+    /* 关闭已采纳的 issue */
+    var nums = Object.keys(state.adopted);
+    for (var i = 0; i < nums.length; i++) await closeIssue(Number(nums[i]));
+
+    setStatus('已提交', 'ok');
+    $('commitHint').innerHTML = '已提交 · <a href="' + (j.commit && j.commit.html_url ? j.commit.html_url : '#') +
+      '" target="_blank" rel="noopener">查看 commit ↗</a> · 约 1 分钟后线上生效';
+    toast('提交成功');
+  } catch (e) {
+    setStatus('提交失败', 'err');
+    $('commitHint').textContent = '失败：' + (e.message || '未知错误');
+    toast('提交失败', true);
+  } finally {
+    $('commit').disabled = false;
+    $('commit').textContent = '提交到 GitHub';
+  }
+}
+
+/* ---------- 初始化 ---------- */
+(function init() {
+  var t = localStorage.getItem(LS_TOKEN);
+  $('token').value = t || '';
+  $('c-repo').value = localStorage.getItem(LS_REPO) || 'malkuth114514/malkuth114514.github.io';
+  $('c-branch').value = localStorage.getItem(LS_BRANCH) || 'main';
+
+  $('saveToken').onclick = function () {
+    localStorage.setItem(LS_TOKEN, $('token').value.trim());
+    localStorage.setItem(LS_REPO, $('c-repo').value.trim());
+    localStorage.setItem(LS_BRANCH, $('c-branch').value.trim());
+    loadRemote(false);
+  };
+  $('forget').onclick = function () {
+    localStorage.removeItem(LS_TOKEN);
+    $('token').value = '';
+    setStatus('未连接');
+    toast('已清除本机 Token');
+  };
+  $('load').onclick = function () {
+    localStorage.setItem(LS_REPO, $('c-repo').value.trim());
+    localStorage.setItem(LS_BRANCH, $('c-branch').value.trim());
+    loadRemote(false);
+  };
+  $('reloadIssues').onclick = loadIssues;
+  $('commit').onclick = commit;
+  $('add').onclick = function () {
+    state.links.unshift({title: '', url: '', desc: '', tags: [], added: new Date().toISOString().slice(0, 10)});
+    renderList();
+    var items = $('list').querySelectorAll('.item');
+    if (items[0]) items[0].querySelector('input').focus();
+  };
+
+  /* 先用站内 links.json 垫底 */
+  fetch('data/links.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && Array.isArray(d.links) && !state.links.length) {
+        state.links = d.links.slice();
+        renderList();
+      }
+    })
+    .catch(function () { renderList(); });
+
+  if (t) loadRemote(true);
+})();
+</script>
+</body>
+</html>

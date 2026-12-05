@@ -3,21 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kiii — 项目与仓库</title>
-<meta name="description" content="kiii 的仓库与项目索引：静态站点、浏览器内小工具、内容管理。零依赖、无后端，源码公开。">
+<title>kiii — 链接</title>
+<meta name="description" content="kiii 的链接索引：写过的页面与工具，以及提交上来的推荐链接。">
 <meta name="author" content="kiii">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://malkuth.xn--0iv.gay/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="kiii">
-<meta property="og:title" content="kiii — 项目与仓库">
-<meta property="og:description" content="静态站点、浏览器内小工具、内容管理。零依赖、无后端，源码公开。">
+<meta property="og:title" content="kiii — 链接">
+<meta property="og:description" content="写过的页面与工具，以及提交上来的推荐链接。">
 <meta property="og:url" content="https://malkuth.xn--0iv.gay/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="kiii — 项目与仓库">
-<meta name="twitter:description" content="静态站点、浏览器内小工具、内容管理。零依赖、无后端。">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><rect x='7' y='7' width='18' height='18' fill='%23d7ff3e'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
@@ -28,9 +26,9 @@
   <div class="wrap topbar-in">
     <a class="brand" href="/"><span class="mark"></span>kiii</a>
     <nav class="nav">
-      <a href="#repos">仓库</a>
-      <a href="#tools">工具</a>
-      <a href="#about">关于</a>
+      <a href="#links">链接</a>
+      <a href="tools/">工具</a>
+      <a href="#submit">提交</a>
       <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -41,75 +39,53 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow">Project index / 2026</div>
-        <h1 class="display">kiii<em>.</em></h1>
-        <p class="hero-lede" id="intro">
-          这里收着我写的一些东西：静态站点、浏览器里跑的小工具。全部零依赖、无后端、代码公开。
+        <div class="eyebrow">Link index / 2026</div>
+        <h1 class="display">links<em>.</em></h1>
+        <p class="hero-lede">
+          这里收着我写过的页面和工具，也收别人推荐过来的链接。<br>
+          有想放进来的，在 GitHub 提一个 issue，我看过就加上。
         </p>
+        <div class="repo-links" style="margin-top:28px">
+          <a class="btn solid" href="https://github.com/malkuth114514/malkuth114514.github.io/issues/new?template=link.yml"
+             target="_blank" rel="noopener">+ 提交链接</a>
+          <a class="btn" href="tools/">看看工具</a>
+        </div>
       </div>
       <dl class="spec">
-        <div class="spec-row"><dt>Name</dt><dd id="s-name">kiii</dd></div>
-        <div class="spec-row"><dt>Alias</dt><dd id="s-alias">fictum</dd></div>
-        <div class="spec-row"><dt>Stack</dt><dd>HTML · CSS · JS</dd></div>
-        <div class="spec-row"><dt>Contact</dt><dd id="s-mail">malkuth_114514@outlook.com</dd></div>
-        <div class="spec-row"><dt>Status</dt><dd id="s-status">持续更新中</dd></div>
+        <div class="spec-row"><dt>Total</dt><dd id="s-count">—</dd></div>
+        <div class="spec-row"><dt>Updated</dt><dd id="s-updated">—</dd></div>
+        <div class="spec-row"><dt>Submit via</dt><dd>GitHub Issue</dd></div>
+        <div class="spec-row"><dt>Contact</dt><dd>malkuth_114514@outlook.com</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="sec" id="repos">
+  <section class="sec" id="links">
     <div class="wrap">
       <div class="sec-head">
-        <h2>仓库 · Repositories</h2>
-        <span class="count" id="r-count">003</span>
+        <h2>全部链接 · Links</h2>
+        <span class="count" id="count">—</span>
       </div>
-      <div class="repo-list" id="list">
-        <noscript><p class="muted" style="padding:22px 0">需要启用 JavaScript 才能加载仓库列表。</p></noscript>
+      <div class="rows" id="list">
+        <noscript><p class="muted" style="padding:22px 0">需要启用 JavaScript 才能加载链接列表。</p></noscript>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="tools">
+  <section class="sec" id="submit">
     <div class="wrap">
       <div class="sec-head">
-        <h2>工具 · Tools</h2>
-        <span class="count">004</span>
+        <h2>提交 · Submit</h2>
+        <span class="count">how it works</span>
       </div>
-      <div class="tools-grid">
-        <a class="tool" href="tools/json.html">
-          <div class="n">01</div>
-          <h3>JSON 格式化</h3>
-          <p>格式化、压缩、语法校验，出错时给出行列位置。</p>
-        </a>
-        <a class="tool" href="tools/base64.html">
-          <div class="n">02</div>
-          <h3>Base64</h3>
-          <p>UTF-8 安全的编解码，中文和 emoji 都不会乱码。</p>
-        </a>
-        <a class="tool" href="tools/timestamp.html">
-          <div class="n">03</div>
-          <h3>时间戳转换</h3>
-          <p>Unix 时间与日期互转，实时显示当前时间戳。</p>
-        </a>
-        <a class="tool" href="tools/password.html">
-          <div class="n">04</div>
-          <h3>密码生成</h3>
-          <p>自定义长度与字符集，本地生成不上传。</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>关于 · About</h2>
-        <span class="count">note</span>
-      </div>
-      <div style="padding:26px 0 6px;max-width:70ch">
-        <p class="muted" style="font-family:var(--sans);font-size:14.5px;line-height:1.8;margin:0">
-          名字取自 <strong style="color:var(--fg)">fictum</strong> —— 拉丁语里的「被塑造出来的东西」。
-          这里的项目都是手工写的，没有框架、没有构建步骤，克隆下来双击就能跑。
+      <div style="padding:26px 0 0;max-width:66ch">
+        <ol class="steps">
+          <li>点「提交链接」，跳转到这个仓库的 Issue 表单（需要 GitHub 账号，免费）。</li>
+          <li>填链接、标题、一句话说明和标签，提交。</li>
+          <li>我收到后会看一遍，合适的直接并进列表，页面几分钟内更新。</li>
+        </ol>
+        <p class="muted" style="font-family:var(--sans);font-size:13px;line-height:1.8;margin-top:18px">
+          只收能公开访问的 http/https 链接。广告、导流页、需要登录才能看的内容不放。
         </p>
       </div>
     </div>
@@ -121,12 +97,17 @@
   <div class="wrap foot-in">
     <span>© <span id="yr">2026</span> kiii · hand-written html</span>
     <span style="display:flex;gap:18px">
-      <a href="admin.html">管理</a>
       <a href="https://github.com/malkuth114514" target="_blank" rel="noopener">Source</a>
       <a href="#top">Top ↑</a>
     </span>
   </div>
 </footer>
+
+<style>
+.steps{margin:0;padding-left:20px;font-family:var(--sans);font-size:14px;line-height:1.9;color:var(--dim)}
+.steps li{padding-left:4px;margin-bottom:6px}
+.steps li::marker{color:var(--acid);font-family:var(--mono);font-size:12px}
+</style>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -139,111 +120,66 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     return n;
   }
 
-  function isExternal(u) { return /^https?:/i.test(u || ''); }
-
-  function renderRepo(r, i) {
-    var art = el('article', 'repo');
-
-    /* 左栏 */
-    var left = el('div');
-    left.appendChild(el('div', 'repo-idx', String(i + 1).padStart(3, '0') + ' / REPOSITORY'));
-
-    var head = el('div', 'repo-head');
-    var h3 = el('h3', 'repo-name');
-    var link = el('a', null, r.title || 'untitled');
-    link.href = r.repo || '#';
-    if (isExternal(r.repo)) { link.target = '_blank'; link.rel = 'noopener'; }
-    h3.appendChild(link);
-    head.appendChild(h3);
-    if (r.version) head.appendChild(el('span', 'ver', r.version));
-    left.appendChild(head);
-
-    if (r.alias) left.appendChild(el('p', 'alias', r.alias));
-    if (r.desc) left.appendChild(el('p', 'repo-desc', r.desc));
-
-    if (Array.isArray(r.features) && r.features.length) {
-      var ul = el('ul', 'feat');
-      r.features.forEach(function (f) { ul.appendChild(el('li', null, f)); });
-      left.appendChild(ul);
-    }
-
-    if (Array.isArray(r.topics) && r.topics.length) {
-      var tp = el('div', 'topics');
-      r.topics.forEach(function (t) { tp.appendChild(el('span', 'tag', t)); });
-      left.appendChild(tp);
-    }
-
-    /* 右栏 */
-    var side = el('aside', 'repo-side');
-    var dl = el('dl', null);
-    dl.style.margin = '0';
-
-    function kv(k, v, cls) {
-      var row = el('div', 'kv');
-      row.appendChild(el('dt', null, k));
-      var dd = el('dd', cls || null, v);
-      row.appendChild(dd);
-      dl.appendChild(row);
-    }
-
-    if (r.lang) kv('Lang', r.lang);
-    if (r.status) kv('Status', r.status === 'active' ? '● active' : r.status, r.status === 'active' ? 'live' : null);
-    if (r.updated) kv('Updated', r.updated);
-    if (r.repo) {
-      try { kv('Repo', new URL(r.repo).pathname.split('/').slice(1, 3).join('/')); } catch (e) {}
-    }
-    side.appendChild(dl);
-
-    var acts = el('div', 'repo-links');
-    if (r.repo) {
-      var a1 = el('a', 'btn sm', 'Source ↗');
-      a1.href = r.repo; a1.target = '_blank'; a1.rel = 'noopener';
-      acts.appendChild(a1);
-    }
-    if (r.home) {
-      var a2 = el('a', 'btn sm ghost', '访问 ↗');
-      a2.href = r.home;
-      if (isExternal(r.home)) { a2.target = '_blank'; a2.rel = 'noopener'; }
-      acts.appendChild(a2);
-    }
-    if (acts.children.length) side.appendChild(acts);
-
-    art.append(left, side);
-    return art;
+  function hostOf(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
 
-  fetch('data/site.json?t=' + Date.now(), {cache: 'no-store'})
-    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-    .then(function (d) {
-      var set = function (id, v) {
-        var n = document.getElementById(id);
-        if (n && v) n.textContent = v;
-      };
-      set('s-name', d.name);
-      set('s-alias', d.tagline);
-      set('s-mail', d.email);
-      set('s-status', d.status);
-      if (d.intro) document.getElementById('intro').textContent = d.intro;
+  function renderLink(item, i) {
+    var a = el('a', 'row');
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
 
-      var list = document.getElementById('list');
-      var repos = d.repos || [];
-      if (!repos.length) {
-        list.appendChild(el('p', 'muted', '还没有项目。'));
+    a.appendChild(el('div', 'idx', String(i + 1).padStart(3, '0')));
+
+    var mid = el('div');
+    var h3 = el('h3', null, item.title || hostOf(item.url) || '未命名');
+    h3.appendChild(el('span', 'arrow', ' ↗'));
+    mid.appendChild(h3);
+
+    if (item.desc) mid.appendChild(el('p', null, item.desc));
+
+    if (Array.isArray(item.tags) && item.tags.length) {
+      var tg = el('div', 'tags');
+      item.tags.forEach(function (t) { tg.appendChild(el('span', 'tag', t)); });
+      mid.appendChild(tg);
+    }
+
+    var kind = el('div', 'kind', hostOf(item.url));
+    a.append(mid, kind);
+    return a;
+  }
+
+  fetch('data/links.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      var list = (d.links || []).slice().sort(function (a, b) {
+        return String(b.added || '').localeCompare(String(a.added || ''));
+      });
+
+      var box = document.getElementById('list');
+      if (!list.length) {
+        box.innerHTML = '<p class="muted" style="padding:22px 0">还没有链接。</p>';
         return;
       }
-      list.innerHTML = '';
+      box.innerHTML = '';
       var frag = document.createDocumentFragment();
-      repos.forEach(function (r, i) { frag.appendChild(renderRepo(r, i)); });
-      list.appendChild(frag);
-      var c = document.getElementById('r-count');
-      if (c) c.textContent = String(repos.length).padStart(3, '0');
+      list.forEach(function (it, i) {
+        frag.appendChild(renderLink(it, i));
+      });
+      box.appendChild(frag);
+
+      document.getElementById('count').textContent = String(list.length).padStart(3, '0');
+      document.getElementById('s-count').textContent = list.length + ' 条';
+      var upd = d.updated || (list[0] && list[0].added) || '';
+      document.getElementById('s-updated').textContent = upd || '—';
     })
     .catch(function (e) {
-      var list = document.getElementById('list');
-      list.innerHTML = '';
-      var p = el('p', 'muted', '内容加载失败：' + e.message);
+      var box = document.getElementById('list');
+      box.innerHTML = '';
+      var p = el('p', 'muted', '加载失败：' + e.message);
       p.style.padding = '22px 0';
-      list.appendChild(p);
+      box.appendChild(p);
     });
 })();
 </script>

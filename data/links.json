@@ -1,0 +1,40 @@
+{
+  "updated": "2026-12-05",
+  "links": [
+    {
+      "title": "kiii — 项目与链接",
+      "url": "https://malkuth.xn--0iv.gay/",
+      "desc": "这个站点的首页，收着所有写过的页面和工具。",
+      "tags": ["site"],
+      "added": "2026-12-05"
+    },
+    {
+      "title": "JSON 格式化",
+      "url": "https://malkuth.xn--0iv.gay/tools/json.html",
+      "desc": "格式化、压缩、语法校验，解析失败给出行列位置。",
+      "tags": ["tool", "json"],
+      "added": "2026-12-05"
+    },
+    {
+      "title": "Base64 编解码",
+      "url": "https://malkuth.xn--0iv.gay/tools/base64.html",
+      "desc": "UTF-8 安全的编解码，中文和 emoji 都不会乱码。",
+      "tags": ["tool", "encoding"],
+      "added": "2026-12-05"
+    },
+    {
+      "title": "时间戳转换",
+      "url": "https://malkuth.xn--0iv.gay/tools/timestamp.html",
+      "desc": "Unix 时间与日期互转，实时显示当前时间戳。",
+      "tags": ["tool", "time"],
+      "added": "2026-12-05"
+    },
+    {
+      "title": "密码生成",
+      "url": "https://malkuth.xn--0iv.gay/tools/password.html",
+      "desc": "crypto 随机源，自定义字符集与长度，本地生成不上传。",
+      "tags": ["tool", "security"],
+      "added": "2026-12-05"
+    }
+  ]
+}
