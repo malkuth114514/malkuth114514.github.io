@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "paused": true,
   "categories": [
     {
@@ -20,6 +20,18 @@
     }
   ],
   "links": [
+    {
+      "title": "人是猫",
+      "url": "https://cats.renchengzhang.com/",
+      "desc": "cat，human",
+      "tags": [
+        "游戏",
+        "休闲"
+      ],
+      "category": "misc",
+      "added": "2026-12-07",
+      "pinned": false
+    },
     {
       "title": "MT管理器官方网站",
       "url": "https://mt.cc/download/",
@@ -52,17 +64,6 @@
       ],
       "category": "site",
       "added": "2026-12-05"
-    },
-    {
-      "title": "7714链接资源站 — 链接",
-      "url": "https://malkuth.xn--0iv.gay/",
-      "desc": "本站首页，汇总经审核的公开链接。",
-      "tags": [
-        "site"
-      ],
-      "category": "site",
-      "added": "2026-12-05",
-      "pinned": true
     }
   ]
 }
