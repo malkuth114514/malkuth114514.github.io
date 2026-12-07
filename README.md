@@ -1,6 +1,6 @@
 # malkuth114514.github.io
 
-一个小站的链接索引 · 纯静态、零依赖、零构建，手写 HTML/CSS/JS。
+7714链接资源站的链接索引 · 纯静态、零依赖、零构建，手写 HTML/CSS/JS。
 
 线上：https://malkuth.是.gay （punycode：`malkuth.xn--0iv.gay`）
 
