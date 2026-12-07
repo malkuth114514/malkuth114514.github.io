@@ -8,8 +8,8 @@
   --bg-2:#0f0f11;
   --bg-3:#141417;
   --fg:#e9e9e6;
-  --dim:#7e7e79;
-  --dim-2:#5a5a56;
+  --dim:#a9a9a1;
+  --dim-2:#7c7c76;
   --line:#1e1e21;
   --line-2:#2b2b2f;
   --acid:#ff4b3e;
@@ -28,8 +28,8 @@ html[data-theme="light"]{
   --bg-2:#eae8e2;
   --bg-3:#e2dfd7;
   --fg:#141413;
-  --dim:#5c5c57;
-  --dim-2:#88877f;
+  --dim:#4b4b46;
+  --dim-2:#70706a;
   --line:#dbd9d1;
   --line-2:#c7c4ba;
   --acid:#d92b1c;
@@ -140,16 +140,16 @@ h1.display em{font-style:normal;color:var(--acid)}
 }
 .row:hover{background:var(--bg-2);padding-left:14px}
 .row .idx{font-size:11px;color:var(--dim-2);padding-top:5px;letter-spacing:.08em}
-.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.row h3{font-size:18px;font-weight:600;letter-spacing:-.012em;color:var(--fg)}
 .row h3 .arrow{color:var(--dim-2);margin-left:8px;display:inline-block;transition:transform .2s,color .2s}
 .row:hover h3 .arrow{transform:translate(3px,-3px);color:var(--acid)}
-.row p{margin:7px 0 0;font-family:var(--sans);font-size:13.5px;line-height:1.65;color:var(--dim);max-width:58ch}
+.row p{margin:7px 0 0;font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--dim);max-width:58ch}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
 .tag{
-  font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;
   border:1px solid var(--line-2);color:var(--dim);padding:2px 7px;
 }
-.row .kind{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);padding-top:6px;white-space:nowrap}
+.row .kind{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:7px;white-space:nowrap}
 
 /* 工具网格 */
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -262,7 +262,7 @@ textarea.code{font-family:var(--mono);font-size:12.5px}
 .search .prompt{color:var(--acid);font-size:12px;flex:0 0 auto;letter-spacing:.04em}
 .search input{
   flex:1;min-width:0;background:transparent;border:0;outline:none;
-  color:var(--fg);font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;height:100%;
+  color:var(--fg);font-family:var(--mono);font-size:13px;letter-spacing:.02em;height:100%;
 }
 .search input::placeholder{color:var(--dim-2)}
 .search .hint-key{

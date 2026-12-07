@@ -10,26 +10,27 @@
 ## 结构
 
 ```
-index.html                     链接索引首页（分类 / 搜索 / 每 50 条一组）
-publish.html                   发布页，noindex，需要 token 才能写入
+index.html                     链接索引首页（分类 / 搜索 / 置顶 / 每 50 条一组）
+submit.html                    提交说明页（GitHub Issue 或邮箱）
 assets/style.css               共享样式（工业风，支持深/浅色）
-data/links.json                链接数据与分类
+data/links.json                链接数据、分类、置顶、受理状态
 .github/ISSUE_TEMPLATE/link.yml  访客投稿表单
 ```
+
+> 发布页不在仓库里，见「发布」一节。
 
 ## 链接投稿流程
 
 1. 访客点首页「提交链接」，跳到 `issues/new?template=link.yml`，填写后提交
-2. 站长打开 `/publish.html`（或本机 `admin-local.html`），点「从 Issue 导入」自动生成草稿，选好分类
+2. 站长打开本机 `admin-local.html`，点「从 Issue 导入」在弹窗里勾选，导入后该 Issue 自动关闭
 3. 点「发布到 GitHub」写入 `data/links.json`
 4. Pages 约 1 分钟后更新
 
 ## 发布
 
-两个入口，功能完全一致：
+发布页只在本地，不进仓库：工作区根目录的 `admin-local.html`，双击用浏览器打开。
 
-- 站内：`/publish.html`（`noindex`，首页 footer 有 Publish 链接）
-- 本机：工作区上一级的 `../admin-local.html`，不进仓库，公网访问不到
+页面不在公网，访客访问不到；即使有人拿到文件，没有 token 也无法写入。
 
 首次使用填 GitHub fine-grained token，连接后会读取线上 `data/links.json`。
 
